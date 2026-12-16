@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Electricity: resistance (R = V ÷ I)</title>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--V:#2563eb;--I:#ea580c;--R:#059669;--ink:#1c1f24;--mute:#6b7280;--line:#e6e4df;--bg:#f6f5f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:14px}
+h1{font-size:20px;margin:2px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:13px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;font-weight:600}
+.V{color:var(--V)}.I{color:var(--I)}.R{color:var(--R)}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tab,.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:500 13px Inter;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:hover,.tab:hover{border-color:#bbb}
+.chip.on{background:#ecfdf5;border-color:var(--R);color:var(--R)}
+.ctrl{display:grid;grid-template-columns:110px 1fr 74px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.ctrl label{font-weight:600}
+.ctrl output{font:700 14px 'JetBrains Mono';text-align:right}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.mats{display:flex;gap:6px;flex-wrap:wrap}
+.mat{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.eq{font:500 19px 'JetBrains Mono',monospace;margin:6px 0;line-height:1.6}
+.eq b{font-weight:700}
+.note{font-size:13.5px;color:#374151;background:#f9fafb;border-left:3px solid #d1d5db;padding:8px 10px;border-radius:6px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font:500 14px 'JetBrains Mono'}
+th{font:600 12px Inter;color:var(--mute);text-align:right;padding:5px 8px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:5px 8px;border-bottom:1px solid #f1f0ec}
+tr.cur td{background:#fffbeb}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.q{font-size:16px;line-height:1.5;margin:6px 0 12px}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans input{font:600 16px 'JetBrains Mono';width:130px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;outline:none}
+.ans input:focus{border-color:var(--ink)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:600 14px Inter;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.fb{margin-top:10px;font-size:14.5px;min-height:20px}
+.ok{color:#047857;font-weight:600}.bad{color:#b91c1c;font-weight:600}
+.sol{margin-top:8px;font:500 14px 'JetBrains Mono';background:#f9fafb;border-radius:8px;padding:10px 12px;line-height:1.7;display:none}
+.score{margin-left:auto;font:600 13px Inter;color:var(--mute)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:500 14.5px Inter;cursor:pointer}
+.opt:hover{border-color:#999}
+.opt.right{background:#ecfdf5;border-color:var(--R)}
+.opt.wrong{background:#fef2f2;border-color:#ef4444}
+svg text{font-family:Inter}
+</style></head><body>
+
+<h1>Resistance Playground</h1>
+<div class="sub">Change the battery or the conductor and watch <span class="V">V</span>, <span class="I">I</span> and <span class="R">R</span> update live.</div>
+
+<div class="card">
+  <svg id="circ" viewBox="0 0 640 275" width="100%"></svg>
+  <div class="ctrl"><label class="V">Battery V</label><input id="V" type="range" min="0" max="12" step="0.5" value="3"><output id="Vo" class="V"></output></div>
+  <div class="tabs" style="margin-top:10px">
+    <button class="tab on" data-mode="build">Build a wire</button>
+    <button class="tab" data-mode="pick">Pick R directly</button>
+  </div>
+  <div id="buildCtl">
+    <div class="ctrl"><label>Material</label><div class="mats" id="mats"></div><span></span></div>
+    <div class="ctrl"><label>Length</label><input id="L" type="range" min="0.5" max="5" step="0.1" value="2"><output id="Lo"></output></div>
+    <div class="ctrl"><label>Thickness</label><input id="d" type="range" min="0.5" max="3" step="0.1" value="1"><output id="do"></output></div>
+  </div>
+  <div id="pickCtl" style="display:none">
+    <div class="ctrl"><label class="R">Resistance</label><input id="Rd" type="range" min="0.5" max="20" step="0.5" value="4"><output id="Rdo" class="R"></output></div>
+    <div class="tabs" style="margin:4px 0 0">
+      <span style="font-size:12.5px;color:var(--mute);align-self:center">Class examples:</span>
+      <button class="chip" data-p="3,2">3 V · 1.5 A wire</button>
+      <button class="chip" data-p="3,10">3 V · 0.3 A wire</button>
+      <button class="chip" data-p="2,2">2 V · conductor 1</button>
+      <button class="chip" data-p="2,1">2 V · conductor 2</button>
+      <button class="chip" data-p="3,4">3 V on 4 Ω</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>The math, live</h2>
+  <div class="eq" id="eq1"></div>
+  <div class="eq" id="eq2"></div>
+  <div id="eqW"></div>
+  <div class="note" id="insight"></div>
+</div>
+
+<div class="card">
+  <h2>Same conductor, different batteries</h2>
+  <canvas id="g" style="width:100%;height:240px"></canvas>
+  <table style="margin-top:8px"><thead><tr><th class="V">V (volts)</th><th class="I">I = V ÷ R (amperes)</th><th class="R">V ÷ I (ohms)</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="note">The line through the origin is this conductor's fingerprint: every point on it has the same <b class="R">V ÷ I</b>. A steeper line means a <b>smaller</b> R.</div>
+</div>
+
+<div class="card">
+  <h2>Practice</h2>
+  <div class="tabs" id="types">
+    <button class="chip on" data-t="all">Mixed</button>
+    <button class="chip" data-t="I">Find I</button>
+    <button class="chip" data-t="R">Find R</button>
+    <button class="chip" data-t="V">Find V</button>
+    <button class="chip" data-t="cmp">Compare</button>
+    <button class="chip" data-t="concept">Concepts</button>
+    <span class="score" id="score">0 / 0</span>
+  </div>
+  <div class="q" id="qtext"></div>
+  <div id="qarea"></div>
+  <div class="fb" id="fb"></div>
+  <div class="sol" id="sol"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost" id="hintB">Hint</button>
+    <button class="btn ghost" id="solB">Show solution</button>
+    <button class="btn ghost" id="labB">See it in the lab ↑</button>
+    <button class="btn" id="nextB" style="margin-left:auto">Next problem →</button>
+  </div>
+</div>
+
+<script>
+const MATS={copper:{n:'Copper',rho:1,c:'#c97a3d'},aluminum:{n:'Aluminum',rho:1.6,c:'#a3adb8'},iron:{n:'Iron',rho:6,c:'#6b7076'},nichrome:{n:'Nichrome',rho:25,c:'#8a6a55'}};
+const S={mode:'build',V:3,mat:'copper',L:2,d:1,Rd:4};
+const $=id=>document.getElementById(id);
+function fmt(x){if(!isFinite(x))return '∞';const a=Math.abs(x);let s=a>=100?x.toFixed(0):a>=10?x.toFixed(1):a>=1?x.toFixed(2):x.toFixed(3);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s;}
+const getR=()=>S.mode==='build'?MATS[S.mat].rho*S.L/(S.d*S.d):S.Rd;
+
+/* material chips */
+for(const k in MATS){const b=document.createElement('button');b.className='chip mat'+(k===S.mat?' on':'');b.dataset.m=k;b.innerHTML=`<span class="sw" style="background:${MATS[k].c}"></span>${MATS[k].n}`;b.onclick=()=>{S.mat=k;document.querySelectorAll('.mat').forEach(x=>x.classList.toggle('on',x.dataset.m===k));update();};$('mats').appendChild(b);}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setMode(t.dataset.mode));
+function setMode(m){S.mode=m;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));$('buildCtl').style.display=m==='build'?'':'none';$('pickCtl').style.display=m==='pick'?'':'none';update();}
+['V','L','d','Rd'].forEach(id=>$(id).oninput=e=>{S[id]=+e.target.value;update();});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [v,r]=b.dataset.p.split(',').map(Number);setLab(v,r);});
+function setLab(v,r){S.V=Math.min(12,v);$('V').value=S.V;S.Rd=r;$('Rd').value=r;setMode('pick');}
+
+/* circuit */
+const NS='http://www.w3.org/2000/svg';const svg=$('circ');
+const X0=60,X1=580,Y0=70,Y1=232;
+function el(t,a,p=svg){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+el('rect',{x:X0,y:Y0,width:X1-X0,height:Y1-Y0,fill:'none',stroke:'#2b2f36','stroke-width':3,rx:6});
+const vmL=el('path',{fill:'none',stroke:'#94a3b8','stroke-width':1.5,'stroke-dasharray':'4 4'});
+el('circle',{cx:320,cy:24,r:16,fill:'#fff',stroke:'#2563eb','stroke-width':2});
+el('text',{x:320,y:29,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#2563eb'}).textContent='V';
+const vmT=el('text',{x:346,y:29,'font-size':14,'font-weight':700,fill:'#2563eb'});
+const glow=el('rect',{rx:6,fill:'#f97316',opacity:0,filter:'blur(6px)'});
+const bar=el('rect',{rx:4});
+const cLab=el('text',{x:320,y:108,'text-anchor':'middle','font-size':13,fill:'#374151'});
+const dots=el('g',{});const N=36;const dl=[];for(let i=0;i<N;i++)dl.push(el('circle',{r:3.2,fill:'#3b82f6'},dots));
+// battery
+el('rect',{x:X0-26,y:Y0+50,width:52,height:62,fill:'#fff'});
+el('line',{x1:X0-20,x2:X0+20,y1:Y0+70,y2:Y0+70,stroke:'#2b2f36','stroke-width':3});
+el('line',{x1:X0-10,x2:X0+10,y1:Y0+90,y2:Y0+90,stroke:'#2b2f36','stroke-width':6});
+el('line',{x1:X0,x2:X0,y1:Y0+50,y2:Y0+70,stroke:'#2b2f36','stroke-width':3});
+el('line',{x1:X0,x2:X0,y1:Y0+90,y2:Y0+112,stroke:'#2b2f36','stroke-width':3});
+el('text',{x:X0+26,y:Y0+72,'font-size':13,fill:'#6b7280'}).textContent='+';
+el('text',{x:X0+26,y:Y0+98,'font-size':15,fill:'#6b7280'}).textContent='−';
+const bT=el('text',{x:X0-50,y:Y0+86,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#2563eb'});
+// ammeter
+el('circle',{cx:320,cy:Y1,r:19,fill:'#fff',stroke:'#ea580c','stroke-width':2});
+el('text',{x:320,y:Y1+5,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#ea580c'}).textContent='A';
+const amT=el('text',{x:320,y:Y1+38,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#ea580c'});
+el('text',{x:575,y:Y1+38,'text-anchor':'end','font-size':11.5,fill:'#94a3b8'}).textContent='blue dots = electrons';
+
+const P=2*((X1-X0)+(Y1-Y0));
+function posAt(s){s=((s%P)+P)%P;const w=X1-X0,h=Y1-Y0;
+ if(s<w)return[X0+s,Y1];s-=w; if(s<h)return[X1,Y1-s];s-=h; if(s<w)return[X1-s,Y0];s-=w; return[X0,Y0+s];}
+let off=0,last=performance.now();
+function anim(t){const dt=Math.min(.05,(t-last)/1000);last=t;const I=S.V/getR();off+=Math.min(320,55*I)*dt;
+ dl.forEach((c,i)=>{const [x,y]=posAt(off+i*P/N);c.setAttribute('cx',x);c.setAttribute('cy',y);});requestAnimationFrame(anim);}
+requestAnimationFrame(anim);
+
+/* graph */
+const cv=$('g'),ctx=cv.getContext('2d');
+function niceMax(x){if(!isFinite(x)||x<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(x)));for(const m of[1,1.5,2,2.5,3,4,5,6,8,10])if(m*e>=x-1e-9)return m*e;return 10*e;}
+function drawGraph(R){const dpr=window.devicePixelRatio||1;const W=cv.clientWidth,H=240;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const l=52,r=W-16,tp=14,b=H-34;const Imax=niceMax(12/R);const xs=v=>l+(r-l)*v/12,ys=i=>b-(b-tp)*i/Imax;
+ ctx.font='12px Inter';ctx.strokeStyle='#eee';ctx.fillStyle='#6b7280';ctx.lineWidth=1;
+ for(let v=0;v<=12;v+=1.5){ctx.beginPath();ctx.moveTo(xs(v),tp);ctx.lineTo(xs(v),b);ctx.stroke();ctx.textAlign='center';ctx.fillText(fmt(v),xs(v),b+16);}
+ for(let k=0;k<=4;k++){const i=Imax*k/4;ctx.beginPath();ctx.moveTo(l,ys(i));ctx.lineTo(r,ys(i));ctx.stroke();ctx.textAlign='right';ctx.fillText(fmt(i),l-6,ys(i)+4);}
+ ctx.fillStyle='#2563eb';ctx.textAlign='center';ctx.fillText('V (volts)',(l+r)/2,H-3);
+ ctx.save();ctx.translate(13,(tp+b)/2);ctx.rotate(-Math.PI/2);ctx.fillStyle='#ea580c';ctx.fillText('I (amperes)',0,0);ctx.restore();
+ ctx.strokeStyle='#059669';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(xs(0),ys(0));ctx.lineTo(xs(12),ys(12/R));ctx.stroke();
+ [1.5,3,6].forEach(v=>{ctx.fillStyle='#a7f3d0';ctx.beginPath();ctx.arc(xs(v),ys(v/R),4.5,0,7);ctx.fill();});
+ const I=S.V/R;ctx.setLineDash([4,4]);ctx.strokeStyle='#9ca3af';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xs(S.V),b);ctx.lineTo(xs(S.V),ys(I));ctx.lineTo(l,ys(I));ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#111';ctx.beginPath();ctx.arc(xs(S.V),ys(I),6,0,7);ctx.fill();
+ ctx.fillStyle='#059669';ctx.font='600 13px Inter';ctx.textAlign='left';ctx.fillText('R = '+fmt(R)+' Ω',l+10,tp+16);}
+
+function update(){const R=getR(),V=S.V,I=V/R;
+ $('Vo').textContent=fmt(V)+' V';$('Lo').textContent=fmt(S.L)+' m';$('do').textContent=fmt(S.d)+' mm';$('Rdo').textContent=fmt(S.Rd)+' Ω';
+ let w,h,col;if(S.mode==='build'){w=60+S.L*56;h=4+S.d*7;col=MATS[S.mat].c;cLab.textContent=`${MATS[S.mat].n} · ${fmt(S.L)} m · ${fmt(S.d)} mm  →  R = ${fmt(R)} Ω`;}
+ else{w=220;h=14;col='#4b5563';cLab.textContent=`Conductor  R = ${fmt(R)} Ω`;}
+ const x=320-w/2;bar.setAttribute('x',x);bar.setAttribute('y',Y0-h/2);bar.setAttribute('width',w);bar.setAttribute('height',h);bar.setAttribute('fill',col);
+ glow.setAttribute('x',x-4);glow.setAttribute('y',Y0-h/2-4);glow.setAttribute('width',w+8);glow.setAttribute('height',h+8);glow.setAttribute('opacity',Math.min(.75,V*I/40));
+ vmL.setAttribute('d',`M${x},${Y0-h/2} V24 H304 M336,24 H${x+w} V${Y0-h/2}`);
+ vmT.textContent=fmt(V)+' V';bT.textContent=fmt(V)+' V';amT.textContent='I = '+fmt(I)+' A';
+ const sV=`<b class="V">${fmt(V)} V</b>`,sI=`<b class="I">${fmt(I)} A</b>`,sR=`<b class="R">${fmt(R)} Ω</b>`;
+ $('eq1').innerHTML=`<span class="I">I</span> = <span class="V">V</span> ÷ <span class="R">R</span> = ${sV} ÷ ${sR} = ${sI}`;
+ $('eq2').innerHTML=V>0?`<span class="R">R</span> = <span class="V">V</span> ÷ <span class="I">I</span> = ${sV} ÷ ${sI} = ${sR}`:`<span class="R">R</span> = <span class="V">V</span> ÷ <span class="I">I</span> = 0 ÷ 0 → can't measure, but R is still ${sR}`;
+ $('eqW').innerHTML=S.mode==='build'?`<div style="font:500 14px 'JetBrains Mono';color:#4b5563;margin-top:4px">wire: R ∝ material × length ÷ thickness² = ${MATS[S.mat].rho} × ${fmt(S.L)} ÷ ${fmt(S.d)}² = ${fmt(R)} Ω <span style="font:12px Inter;color:#9ca3af">(classroom scale)</span></div>`:'';
+ const V2=V*2;$('insight').innerHTML=V>0?`Double the battery to <b class="V">${fmt(V2)} V</b> → current becomes <b class="I">${fmt(V2/R)} A</b>, but R stays <b class="R">${fmt(R)} Ω</b>. R belongs to the conductor, not the battery.`:`No voltage, no current — yet the conductor still has <b class="R">${fmt(R)} Ω</b>.`;
+ const rows=[...new Set([1.5,3,6,V].filter(v=>v>0))].sort((a,b)=>a-b);
+ $('tb').innerHTML=rows.map(v=>`<tr class="${v===V?'cur':''}"><td class="V">${fmt(v)}</td><td class="I">${fmt(v/R)}</td><td class="R">${fmt(v)} ÷ ${fmt(v/R)} = ${fmt(R)}</td></tr>`).join('');
+ drawGraph(R);}
+window.addEventListener('resize',update);
+
+/* practice */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const nice=x=>Math.abs(Math.round(x*100)-x*100)<1e-6;
+const CONCEPTS=[
+ {q:'You double the voltage across a conductor. Its resistance…',o:['doubles','stays the same','halves'],a:1,w:'The current doubles too, so V ÷ I doesn\'t change. R comes from the conductor itself.'},
+ {q:'Same material and thickness, but the wire is twice as long. Its resistance…',o:['gets bigger','stays the same','gets smaller'],a:0,w:'Longer conductor = longer "narrow pipe" → more resistance.'},
+ {q:'Same material and length, but a thicker wire. Its resistance…',o:['gets bigger','stays the same','gets smaller'],a:2,w:'Thicker = wider pipe → current passes more easily → less resistance.'},
+ {q:'A copper wire and an iron wire of the same size are on the same battery. Which carries more current?',o:['Copper','Iron','Both the same'],a:0,w:'Copper lets electrons through more easily, so its R is smaller and I = V ÷ R is bigger.'},
+ {q:'A conductor has a resistance of 1 Ω. What voltage drives 1 A through it?',o:['0.5 V','1 V','2 V'],a:1,w:'That is the definition of the ohm: 1 Ω = 1 V ÷ 1 A.'},
+ {q:'Same voltage: conductor A carries twice the current of conductor B. R of A is…',o:['twice R of B','equal to R of B','half of R of B'],a:2,w:'R = V ÷ I. Same V, twice the I → half the R.'},
+ {q:'Same voltage, bigger resistance. The current is…',o:['bigger','the same','smaller'],a:2,w:'I = V ÷ R: dividing by a bigger R gives a smaller I.'},
+ {q:'The unit "volt per ampere" is called…',o:['the watt','the ohm (Ω)','the coulomb'],a:1,w:'1 V/A = 1 Ω.'}];
+function gen(t){if(t==='all')t=pick(['I','I','R','R','V','cmp','chg','concept']);
+ if(t==='concept'){const c=pick(CONCEPTS);return{type:'mc',...c};}
+ if(t==='I'){let V,R;do{V=pick([1.5,2,3,4.5,6,9,12]);R=pick([1,1.5,2,3,4,5,6,8,10,12,15,20]);}while(!nice(V/R));
+  return{text:`A <b class="V">${fmt(V)} V</b> battery is connected to a conductor of <b class="R">${fmt(R)} Ω</b>. What current flows?`,ans:V/R,unit:'A',hint:'Flip R = V ÷ I into I = V ÷ R.',sol:`I = V ÷ R = ${fmt(V)} ÷ ${fmt(R)} = ${fmt(V/R)} A<br>Check: ${fmt(V)} ÷ ${fmt(V/R)} = ${fmt(R)} Ω ✓`,lab:[V,R]};}
+ if(t==='R'){let R,I,V;do{R=pick([0.5,1,1.5,2,3,4,5,6,8,10,12]);I=pick([0.25,0.3,0.5,0.75,1,1.5,2,2.5,3]);V=R*I;}while(V>12||!nice(V*10/100*10)||Math.round(V*10)!==V*10);
+  return{text:`The voltage between a conductor's ends is <b class="V">${fmt(V)} V</b> and the current in it is <b class="I">${fmt(I)} A</b>. What is its resistance?`,ans:R,unit:'Ω',hint:'Resistance = voltage divided by current.',sol:`R = V ÷ I = ${fmt(V)} ÷ ${fmt(I)} = ${fmt(R)} Ω`,lab:[V,R]};}
+ if(t==='V'){let R,I,V;do{R=pick([1,2,3,4,5,6,8,10]);I=pick([0.25,0.5,0.75,1,1.5,2]);V=R*I;}while(V>12||Math.round(V*10)!==V*10);
+  return{text:`A conductor of <b class="R">${fmt(R)} Ω</b> carries a current of <b class="I">${fmt(I)} A</b>. What voltage is between its ends?`,ans:V,unit:'V',hint:'Multiply both sides of R = V ÷ I by I.',sol:`V = I × R = ${fmt(I)} × ${fmt(R)} = ${fmt(V)} V`,lab:[V,R]};}
+ if(t==='cmp'){const V=pick([2,3,4,6]),I1=pick([0.25,0.5,1]),k=pick([2,3,4,5]),I2=I1*k;
+  return{text:`Two conductors are each connected to <b class="V">${V} V</b>. Conductor 1 carries <b class="I">${fmt(I1)} A</b>, conductor 2 carries <b class="I">${fmt(I2)} A</b>. How many times bigger is R₁ than R₂?`,ans:k,unit:'×',hint:'Find each R = V ÷ I, then divide R₁ by R₂.',sol:`R₁ = ${V} ÷ ${fmt(I1)} = ${fmt(V/I1)} Ω<br>R₂ = ${V} ÷ ${fmt(I2)} = ${fmt(V/I2)} Ω<br>R₁ ÷ R₂ = ${k}  (${k}× the current → 1/${k} the resistance)`,lab:[V,V/I1]};}
+ // chg
+ let R,V1,V2;do{R=pick([1,2,3,4,5,6,10]);V1=pick([1.5,2,3,4]);V2=pick([3,4.5,6,8,9,12]);}while(V2===V1||!nice(V1/R)||!nice(V2/R));
+ return{text:`A conductor carries <b class="I">${fmt(V1/R)} A</b> when connected to <b class="V">${fmt(V1)} V</b>. The battery is replaced by a <b class="V">${fmt(V2)} V</b> battery. What current flows now?`,ans:V2/R,unit:'A',hint:'Same conductor → same R. Find R first, then I = V ÷ R.',sol:`R = ${fmt(V1)} ÷ ${fmt(V1/R)} = ${fmt(R)} Ω (doesn't change)<br>I = ${fmt(V2)} ÷ ${fmt(R)} = ${fmt(V2/R)} A`,lab:[V2,R]};}
+
+let cur,type='all',sc=0,tot=0,streak=0,done=false;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{type=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));next();});
+function score(){$('score').textContent=`${sc} / ${tot}`+(streak>1?`  ·  🔥 ${streak}`:'');}
+function next(){cur=gen(type);done=false;$('fb').innerHTML='';$('sol').style.display='none';
+ if(cur.type==='mc'){$('qtext').innerHTML=cur.q;$('qarea').innerHTML=cur.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+  $('qarea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;tot++;const i=+b.dataset.i;
+   $('qarea').querySelectorAll('.opt')[cur.a].classList.add('right');
+   if(i===cur.a){sc++;streak++;$('fb').innerHTML='<span class="ok">Correct!</span> '+cur.w;}else{streak=0;b.classList.add('wrong');$('fb').innerHTML='<span class="bad">Not quite.</span> '+cur.w;}score();});
+  $('sol').innerHTML=cur.w;$('labB').style.display='none';}
+ else{$('qtext').innerHTML=cur.text;$('qarea').innerHTML=`<div class="ans"><input id="inp" inputmode="decimal" placeholder="answer"><span style="font:600 16px 'JetBrains Mono'">${cur.unit}</span><button class="btn" id="chk">Check</button></div>`;
+  $('labB').style.display='';$('sol').innerHTML=cur.sol;
+  const check=()=>{const x=parseFloat($('inp').value.replace(',','.'));if(isNaN(x)){$('fb').innerHTML='<span class="bad">Type a number.</span>';return;}
+   const ok=Math.abs(x-cur.ans)<=0.011*Math.abs(cur.ans)+1e-9;
+   if(!done){tot++;if(ok){sc++;streak++;}else streak=0;}
+   if(ok){done=true;$('fb').innerHTML=`<span class="ok">Correct!</span> ${fmt(cur.ans)} ${cur.unit==='×'?'times':cur.unit}`;}else{$('fb').innerHTML=`<span class="bad">Not quite — try again</span> or use a hint.`;done=true;}score();};
+  $('chk').onclick=check;$('inp').onkeydown=e=>{if(e.key==='Enter')check();};}
+}
+$('hintB').onclick=()=>{if(cur.type==='mc')$('fb').innerHTML='💡 Remember: I = V ÷ R, and R depends only on material, length and thickness.';else $('fb').innerHTML='💡 '+cur.hint;};
+$('solB').onclick=()=>{$('sol').style.display='block';};
+$('labB').onclick=()=>{if(cur.lab){setLab(cur.lab[0],cur.lab[1]);window.scrollTo({top:0,behavior:'smooth'});}};
+$('nextB').onclick=next;
+update();next();score();
+</script>
+</body></html>

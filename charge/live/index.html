@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Electricity: charge (q = I × t)</title>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--Q:#7c3aed;--I:#ea580c;--T:#0891b2;--ink:#1c1f24;--mute:#6b7280;--line:#e6e4df;--bg:#f6f5f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:14px}
+h1{font-size:20px;margin:2px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:13px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;font-weight:600}
+.Q{color:var(--Q)}.I{color:var(--I)}.T{color:var(--T)}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.tab,.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:500 13px Inter;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:hover,.tab:hover{border-color:#bbb}
+.chip.on{background:#f5f3ff;border-color:var(--Q);color:var(--Q)}
+.ctrl{display:grid;grid-template-columns:110px 1fr 84px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.ctrl label{font-weight:600}
+.ctrl output{font:700 14px 'JetBrains Mono';text-align:right}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.eq{font:500 19px 'JetBrains Mono',monospace;margin:6px 0;line-height:1.6}
+.eq.sm{font-size:15px;color:#374151}
+.note{font-size:13.5px;color:#374151;background:#f9fafb;border-left:3px solid #d1d5db;padding:8px 10px;border-radius:6px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font:500 14px 'JetBrains Mono'}
+th{font:600 12px Inter;color:var(--mute);text-align:right;padding:5px 8px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:5px 8px;border-bottom:1px solid #f1f0ec}
+tr.cur td{background:#fffbeb}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.q{font-size:16px;line-height:1.5;margin:6px 0 12px}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans input{font:600 16px 'JetBrains Mono';width:130px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;outline:none}
+.ans input:focus{border-color:var(--ink)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:600 14px Inter;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.fb{margin-top:10px;font-size:14.5px;min-height:20px}
+.ok{color:#047857;font-weight:600}.bad{color:#b91c1c;font-weight:600}
+.sol{margin-top:8px;font:500 14px 'JetBrains Mono';background:#f9fafb;border-radius:8px;padding:10px 12px;line-height:1.7;display:none}
+.score{margin-left:auto;font:600 13px Inter;color:var(--mute)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:500 14.5px Inter;cursor:pointer}
+.opt:hover{border-color:#999}
+.opt.right{background:#ecfdf5;border-color:#059669}
+.opt.wrong{background:#fef2f2;border-color:#ef4444}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.big div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.big small{display:block;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.big b{font:700 20px 'JetBrains Mono'}
+svg text{font-family:Inter}
+</style></head><body>
+
+<h1>Charge Playground: q = I × t</h1>
+<div class="sub">Current is how much <span class="Q">charge q</span> (coulombs, C) passes a point each second. Set <span class="I">I</span> and <span class="T">t</span>, press play, and count the charge.</div>
+
+<div class="card">
+  <svg id="circ" viewBox="0 0 640 260" width="100%"></svg>
+  <div class="big">
+    <div><small class="T">time running</small><b class="T" id="bT">0 s</b></div>
+    <div><small class="Q">charge passed the gate</small><b class="Q" id="bQ">0 C</b></div>
+    <div><small class="I">current (C each second)</small><b class="I" id="bI">2 A</b></div>
+  </div>
+  <div class="row" style="margin:10px 0 4px">
+    <button class="btn" id="play">▶ Play</button>
+    <button class="btn ghost" id="reset">Reset</button>
+    <span style="font-size:13px;color:var(--mute)">Speed</span>
+    <button class="chip sp on" data-s="1">1×</button><button class="chip sp" data-s="5">5×</button><button class="chip sp" data-s="20">20×</button>
+  </div>
+  <div class="tabs" style="margin-top:12px">
+    <span style="font-size:12.5px;color:var(--mute)">Solve for:</span>
+    <button class="tab on" data-mode="q">q = I × t</button>
+    <button class="tab" data-mode="I">I = q ÷ t</button>
+    <button class="tab" data-mode="t">t = q ÷ I</button>
+  </div>
+  <div id="cQ" class="ctrl"><label class="Q">Charge q</label><input id="q" type="range" min="1" max="300" step="1" value="20"><output id="qo" class="Q"></output></div>
+  <div id="cI" class="ctrl"><label class="I">Current I</label><input id="I" type="range" min="0.1" max="5" step="0.1" value="2"><output id="Io" class="I"></output></div>
+  <div id="cT" class="ctrl"><label class="T">Time t</label><input id="t" type="range" min="1" max="120" step="1" value="10"><output id="to" class="T"></output></div>
+  <div class="tabs" style="margin:4px 0 0">
+    <span style="font-size:12.5px;color:var(--mute)">Examples:</span>
+    <button class="chip ex" data-e="q,2,10">2 A for 10 s</button>
+    <button class="chip ex" data-e="I,30,60">30 C in 1 min</button>
+    <button class="chip ex" data-e="t,12,0.5">12 C at 0.5 A</button>
+    <button class="chip ex" data-e="q,0.2,50">200 mA for 50 s</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>The math, live</h2>
+  <div class="eq" id="eq1"></div>
+  <div class="eq sm" id="eq2"></div>
+  <div class="eq sm" id="eq3"></div>
+  <div class="note" id="insight"></div>
+  <div class="note" style="border-color:var(--Q)"><b>Units:</b> 1 C = 1 A × 1 s. One coulomb passes a point when a current of 1 ampere flows for 1 second. Time must be in <b>seconds</b>: 1 min = 60 s, 1 h = 3600 s. One electron carries e = 1.6 × 10⁻¹⁹ C, so 1 C ≈ 6.25 × 10¹⁸ electrons.</div>
+</div>
+
+<div class="card">
+  <h2>Charge piles up with time</h2>
+  <canvas id="g" style="width:100%;height:240px"></canvas>
+  <table style="margin-top:8px"><thead><tr><th class="T">t (s)</th><th class="Q">q = I × t (C)</th><th class="I">q ÷ t (A)</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="note">For a steady current, q grows in a straight line from 0. Every point on it gives the same <b class="I">q ÷ t</b>, which is the current. A steeper line means a <b>bigger</b> current. The faint lines show 1 A and 3 A for comparison.</div>
+</div>
+
+<div class="card">
+  <h2>Practice</h2>
+  <div class="tabs" id="types">
+    <button class="chip on" data-t="all">Mixed</button>
+    <button class="chip" data-t="q">Find q</button>
+    <button class="chip" data-t="I">Find I</button>
+    <button class="chip" data-t="t">Find t</button>
+    <button class="chip" data-t="units">min / mA</button>
+    <button class="chip" data-t="e">Electrons</button>
+    <button class="chip" data-t="concept">Concepts</button>
+    <span class="score" id="score">0 / 0</span>
+  </div>
+  <div class="q" id="qtext"></div>
+  <div id="qarea"></div>
+  <div class="fb" id="fb"></div>
+  <div class="sol" id="sol"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost" id="hintB">Hint</button>
+    <button class="btn ghost" id="solB">Show solution</button>
+    <button class="btn ghost" id="labB">See it in the lab ↑</button>
+    <button class="btn" id="nextB" style="margin-left:auto">Next problem →</button>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function fmt(x){if(!isFinite(x))return '∞';const a=Math.abs(x);let s=a>=100?x.toFixed(1):a>=10?x.toFixed(2):a>=1?x.toFixed(2):x.toFixed(3);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s;}
+function sci(x){if(x===0)return '0';const e=Math.floor(Math.log10(x));const m=x/Math.pow(10,e);const sup=String(e).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);return fmt(+m.toFixed(2))+' × 10'+sup;}
+const E=1.6e-19;
+const S={mode:'q',q:20,I:2,t:10,run:false,el:0,speed:1,done:false};
+function solve(){if(S.mode==='q')S.q=S.I*S.t;else if(S.mode==='I')S.I=S.q/S.t;else S.t=S.q/S.I;}
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function setMode(m){S.mode=m;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));
+ $('cQ').style.display=m==='q'?'none':'';$('cI').style.display=m==='I'?'none':'';$('cT').style.display=m==='t'?'none':'';
+ ['q','I','t'].forEach(k=>{if(k!==m)$(k).value=S[k];});reset();update();}
+['q','I','t'].forEach(k=>$(k).oninput=e=>{S[k]=+e.target.value;reset();update();});
+document.querySelectorAll('.sp').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.s;document.querySelectorAll('.sp').forEach(x=>x.classList.toggle('on',x===b));});
+document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{const [m,a,c]=b.dataset.e.split(',');const A=+a,C=+c;
+ if(m==='q')setLab('q',{I:A,t:C});else if(m==='I')setLab('I',{q:A,t:C});else setLab('t',{q:A,I:C});});
+function setLab(mode,v){Object.assign(S,v);S.mode=mode;
+ if(S.q>+$('q').max)$('q').max=Math.ceil(S.q);if(S.t>+$('t').max)$('t').max=Math.ceil(S.t);if(S.I>+$('I').max)$('I').max=Math.ceil(S.I);
+ if(S.I<+$('I').min)$('I').min=Math.min(0.01,S.I),$('I').step=0.01;
+ setMode(mode);}
+$('play').onclick=()=>{if(S.done)reset();S.run=!S.run;$('play').textContent=S.run?'❚❚ Pause':'▶ Play';};
+$('reset').onclick=()=>{reset();update();};
+function reset(){S.run=false;S.el=0;S.done=false;$('play').textContent='▶ Play';}
+
+const NS='http://www.w3.org/2000/svg';const svg=$('circ');
+function el(t,a,p=svg){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+const X0=60,X1=580,Y0=60,Y1=210;
+el('rect',{x:X0,y:Y0,width:X1-X0,height:Y1-Y0,fill:'none',stroke:'#2b2f36','stroke-width':3,rx:6});
+el('rect',{x:X0-26,y:Y0+45,width:52,height:62,fill:'#fff'});
+el('line',{x1:X0-20,x2:X0+20,y1:Y0+65,y2:Y0+65,stroke:'#2b2f36','stroke-width':3});
+el('line',{x1:X0-10,x2:X0+10,y1:Y0+85,y2:Y0+85,stroke:'#2b2f36','stroke-width':6});
+el('line',{x1:X0,x2:X0,y1:Y0+45,y2:Y0+65,stroke:'#2b2f36','stroke-width':3});
+el('line',{x1:X0,x2:X0,y1:Y0+85,y2:Y0+107,stroke:'#2b2f36','stroke-width':3});
+el('rect',{x:X1-26,y:Y0+50,width:52,height:52,fill:'#fff'});
+const lampG=el('circle',{cx:X1,cy:Y0+76,r:26,fill:'#fde047',opacity:.0,filter:'blur(5px)'});
+el('circle',{cx:X1,cy:Y0+76,r:15,fill:'#fff',stroke:'#2b2f36','stroke-width':2.5});
+el('line',{x1:X1-10,y1:Y0+66,x2:X1+10,y2:Y0+86,stroke:'#2b2f36','stroke-width':2});
+el('line',{x1:X1+10,y1:Y0+66,x2:X1-10,y2:Y0+86,stroke:'#2b2f36','stroke-width':2});
+const GX=320;
+el('line',{x1:GX,x2:GX,y1:Y0-30,y2:Y0+22,stroke:'#7c3aed','stroke-width':2,'stroke-dasharray':'4 3'});
+el('text',{x:GX,y:Y0-36,'text-anchor':'middle','font-size':12,'font-weight':600,fill:'#7c3aed'}).textContent='counting gate';
+const gateFlash=el('circle',{cx:GX,cy:Y0,r:12,fill:'#7c3aed',opacity:0});
+el('circle',{cx:320,cy:Y1,r:19,fill:'#fff',stroke:'#ea580c','stroke-width':2});
+el('text',{x:320,y:Y1+5,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#ea580c'}).textContent='A';
+const amT=el('text',{x:320,y:Y1+38,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#ea580c'});
+el('text',{x:X0-10,y:Y1+38,'font-size':11.5,fill:'#94a3b8'}).textContent='each purple dot = 1 C of charge';
+el('rect',{x:140,y:118,width:360,height:10,rx:5,fill:'#f1f0ec'});
+const prog=el('rect',{x:140,y:118,width:0,height:10,rx:5,fill:'#0891b2'});
+const progT=el('text',{x:320,y:110,'text-anchor':'middle','font-size':13,fill:'#374151'});
+const dotsG=el('g',{});
+const P=2*((X1-X0)+(Y1-Y0));const N=Math.round(P/56);const SP=P/N;const dl=[];
+for(let i=0;i<N;i++)dl.push(el('circle',{r:4.2,fill:'#7c3aed'},dotsG));
+function posAt(s){s=((s%P)+P)%P;const w=X1-X0,h=Y1-Y0;
+ if(s<w)return[X0+s,Y0];s-=w;if(s<h)return[X1,Y0+s];s-=h;if(s<w)return[X1-s,Y1];s-=w;return[X0,Y1-s];}
+const gateS=GX-X0;
+let off=0,last=performance.now(),flash=0;
+function anim(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+ if(S.run){let step=dt*S.speed;if(S.el+step>=S.t){step=S.t-S.el;S.el=S.t;S.run=false;S.done=true;$('play').textContent='↻ Again';}else S.el+=step;
+  const before=Math.floor((off-gateS)/SP+1e-9);off+=S.I*SP*step;const after=Math.floor((off-gateS)/SP+1e-9);if(after>before)flash=1;
+  live();}
+ flash=Math.max(0,flash-dt*4);gateFlash.setAttribute('opacity',flash*.35);
+ lampG.setAttribute('opacity',S.run?Math.min(.9,.15+S.I/5):0);
+ dl.forEach((c,i)=>{const [x,y]=posAt(off+i*SP);c.setAttribute('cx',x);c.setAttribute('cy',y);});
+ requestAnimationFrame(anim);}
+requestAnimationFrame(anim);
+
+function live(){const qNow=S.I*S.el;
+ $('bT').textContent=fmt(S.el)+' s';$('bQ').textContent=fmt(qNow)+' C';$('bI').textContent=fmt(S.I)+' A';
+ prog.setAttribute('width',360*Math.min(1,S.el/S.t));
+ progT.textContent=S.done?`Done: ${fmt(S.q)} C passed in ${fmt(S.t)} s`:`t = ${fmt(S.el)} / ${fmt(S.t)} s`;
+ drawGraph();}
+
+function update(){solve();
+ $('qo').textContent=fmt(S.q)+' C';$('Io').textContent=fmt(S.I)+' A';$('to').textContent=fmt(S.t)+' s';
+ amT.textContent='I = '+fmt(S.I)+' A';
+ const q=`<b class="Q">${fmt(S.q)} C</b>`,I=`<b class="I">${fmt(S.I)} A</b>`,t=`<b class="T">${fmt(S.t)} s</b>`;
+ if(S.mode==='q'){$('eq1').innerHTML=`<span class="Q">q</span> = <span class="I">I</span> × <span class="T">t</span> = ${I.replace(' A','')} × ${t.replace(' s','')} = ${q}`;}
+ else if(S.mode==='I'){$('eq1').innerHTML=`<span class="I">I</span> = <span class="Q">q</span> ÷ <span class="T">t</span> = ${q.replace(' C','')} ÷ ${t.replace(' s','')} = ${I}`;}
+ else {$('eq1').innerHTML=`<span class="T">t</span> = <span class="Q">q</span> ÷ <span class="I">I</span> = ${q.replace(' C','')} ÷ ${I.replace(' A','')} = ${t}`;}
+ $('eq2').innerHTML=`Check: <span class="Q">${fmt(S.q)}</span> ÷ <span class="T">${fmt(S.t)}</span> = <span class="I">${fmt(S.q/S.t)} A</span> &nbsp;·&nbsp; that's ${fmt(S.t/60)} min`;
+ $('eq3').innerHTML=`Electrons: N = <span class="Q">q</span> ÷ e = ${fmt(S.q)} ÷ (1.6 × 10⁻¹⁹) ≈ <b>${sci(S.q/E)}</b> electrons`;
+ let ins;
+ if(S.mode==='q')ins=`Each second, <b class="I">${fmt(S.I)} C</b> passes the gate. After <b class="T">${fmt(S.t)} s</b> that adds up to <b class="Q">${fmt(S.q)} C</b>. Double the time and you get double the charge: ${fmt(2*S.t)} s → ${fmt(2*S.q)} C.`;
+ else if(S.mode==='I')ins=`<b class="Q">${fmt(S.q)} C</b> spread over <b class="T">${fmt(S.t)} s</b> is <b class="I">${fmt(S.I)} C every second</b>. The same charge in half the time (${fmt(S.t/2)} s) would need double the current: ${fmt(2*S.I)} A.`;
+ else ins=`At <b class="I">${fmt(S.I)} A</b>, ${fmt(S.I)} C pass each second, so <b class="Q">${fmt(S.q)} C</b> takes <b class="T">${fmt(S.t)} s</b>. Double the current and it takes half as long: ${fmt(S.t/2)} s.`;
+ $('insight').innerHTML=ins;
+ const ts=[...new Set([1,2,5,10,30,60].filter(x=>x<S.t).concat([S.t]))].sort((a,b)=>a-b).slice(-6);
+ $('tb').innerHTML=ts.map(x=>`<tr class="${x===S.t?'cur':''}"><td class="T">${fmt(x)}</td><td class="Q">${fmt(S.I*x)}</td><td class="I">${fmt(S.I)}</td></tr>`).join('');
+ live();}
+
+const cv=$('g'),ctx=cv.getContext('2d');
+function niceMax(x){if(!isFinite(x)||x<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(x)));for(const m of[1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(m*e>=x-1e-9)return m*e;return 10*e;}
+function drawGraph(){const dpr=window.devicePixelRatio||1;const W=cv.clientWidth||600,H=240;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const l=52,r=W-16,tp=14,b=H-34;const Tm=niceMax(S.t),Qm=niceMax(Math.max(S.q,3*Tm*0.5,1));
+ const xs=v=>l+(r-l)*v/Tm,ys=v=>b-(b-tp)*Math.min(v,Qm*1.02)/Qm;
+ ctx.font='12px Inter';ctx.lineWidth=1;
+ for(let i=0;i<=5;i++){const v=Tm*i/5,y=Qm*i/5;ctx.strokeStyle='#eee';ctx.beginPath();ctx.moveTo(xs(v),tp);ctx.lineTo(xs(v),b);ctx.stroke();ctx.beginPath();ctx.moveTo(l,ys(y));ctx.lineTo(r,ys(y));ctx.stroke();
+  ctx.fillStyle='#6b7280';ctx.textAlign='center';ctx.fillText(fmt(v),xs(v),b+16);ctx.textAlign='right';ctx.fillText(fmt(y),l-6,ys(y)+4);}
+ ctx.fillStyle='#0891b2';ctx.textAlign='right';ctx.font='600 12px Inter';ctx.fillText('t (s)',r,b+30);
+ ctx.fillStyle='#7c3aed';ctx.textAlign='left';ctx.fillText('q (C)',l+4,tp+10);
+ function line(I,col,w,dash){ctx.save();ctx.beginPath();ctx.rect(l,tp,r-l,b-tp);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(xs(0),ys(0));ctx.lineTo(xs(Tm),b-(b-tp)*I*Tm/Qm);ctx.stroke();ctx.restore();}
+ line(1,'#d6d3d1',1.5,[5,4]);line(3,'#d6d3d1',1.5,[5,4]);
+ ctx.font='11px Inter';ctx.fillStyle='#a8a29e';ctx.textAlign='left';
+ [[1,'1 A'],[3,'3 A']].forEach(([I,s])=>{const tx=Math.min(Tm,Qm/I)*0.92;ctx.fillText(s,xs(tx)+4,ys(I*tx)+12);});
+ line(S.I,'#ea580c',2.5);
+ ctx.fillStyle='#fff';ctx.strokeStyle='#7c3aed';ctx.lineWidth=2;ctx.beginPath();ctx.arc(xs(S.t),ys(S.q),5,0,7);ctx.fill();ctx.stroke();
+ ctx.setLineDash([3,3]);ctx.strokeStyle='#c4b5fd';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xs(S.t),b);ctx.lineTo(xs(S.t),ys(S.q));ctx.lineTo(l,ys(S.q));ctx.stroke();ctx.setLineDash([]);
+ if(S.el>0){ctx.fillStyle='#7c3aed';ctx.beginPath();ctx.arc(xs(S.el),ys(S.I*S.el),5.5,0,7);ctx.fill();}
+ ctx.fillStyle='#ea580c';ctx.font='600 12px Inter';ctx.textAlign='left';ctx.fillText('slope = I = '+fmt(S.I)+' A',l+10,tp+28);}
+window.addEventListener('resize',drawGraph);
+
+const P_={type:'all',cur:null,right:0,total:0,answered:false};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=a=>a[Math.floor(Math.random()*a.length)];
+const GEN={
+ q(){const I=pick([0.5,1,1.5,2,2.5,3,4,5]),t=pick([2,4,5,6,8,10,12,15,20,30]);return{text:`A current of <b class="I">${fmt(I)} A</b> flows for <b class="T">${t} s</b>. How much charge passes?`,ans:I*t,unit:'C',hint:'q = I × t',sol:`q = I × t<br>q = ${fmt(I)} × ${t} = <b>${fmt(I*t)} C</b>`,lab:['q',{I,t}]};},
+ I(){const I=pick([0.2,0.5,1,1.5,2,2.5,3,4]),t=pick([2,4,5,8,10,20,25,40]);const q=+(I*t).toFixed(2);return{text:`<b class="Q">${fmt(q)} C</b> pass through a wire in <b class="T">${t} s</b>. What is the current?`,ans:q/t,unit:'A',hint:'I = q ÷ t',sol:`I = q ÷ t<br>I = ${fmt(q)} ÷ ${t} = <b>${fmt(q/t)} A</b>`,lab:['I',{q,t}]};},
+ t(){const I=pick([0.5,1,2,2.5,4,5]),t=pick([4,6,8,10,12,20,30,40]);const q=I*t;return{text:`How long does it take for <b class="Q">${fmt(q)} C</b> to pass, if the current is <b class="I">${fmt(I)} A</b>?`,ans:t,unit:'s',hint:'t = q ÷ I',sol:`t = q ÷ I<br>t = ${fmt(q)} ÷ ${fmt(I)} = <b>${t} s</b>`,lab:['t',{q,I}]};},
+ units(){const k=ri(0,2);
+  if(k===0){const I=pick([0.5,1,2,3]),m=pick([1,2,3,5]);const t=60*m;return{text:`A lamp draws <b class="I">${fmt(I)} A</b> for <b class="T">${m} min</b>. How much charge passes through it?`,ans:I*t,unit:'C',hint:'Convert minutes to seconds first: × 60.',sol:`t = ${m} × 60 = ${t} s<br>q = I × t = ${fmt(I)} × ${t} = <b>${fmt(I*t)} C</b>`,lab:['q',{I,t}]};}
+  if(k===1){const mA=pick([100,200,250,400,500]),t=pick([10,20,30,40,60]);const I=mA/1000;return{text:`A current of <b class="I">${mA} mA</b> flows for <b class="T">${t} s</b>. How much charge passes?`,ans:I*t,unit:'C',hint:'1 mA = 0.001 A. Convert to amperes first.',sol:`I = ${mA} mA = ${fmt(I)} A<br>q = ${fmt(I)} × ${t} = <b>${fmt(I*t)} C</b>`,lab:['q',{I,t}]};}
+  const m=pick([1,2,4,5]),I=pick([0.5,1,1.5,2]);const t=60*m,q=I*t;return{text:`<b class="Q">${fmt(q)} C</b> pass through a wire in <b class="T">${m} min</b>. What is the current?`,ans:I,unit:'A',hint:'Time must be in seconds.',sol:`t = ${m} × 60 = ${t} s<br>I = q ÷ t = ${fmt(q)} ÷ ${t} = <b>${fmt(I)} A</b>`,lab:['I',{q,t}]};},
+ e(){const k=ri(0,1);
+  if(k===0){const n=pick([1,2,3,5,10,25]);const q=n*1.6;return{text:`<b>${n} × 10¹⁹</b> electrons pass a point. How much charge is that? (e = 1.6 × 10⁻¹⁹ C)`,ans:q,unit:'C',hint:'q = N × e',sol:`q = N × e = ${n} × 10¹⁹ × 1.6 × 10⁻¹⁹<br>= ${n} × 1.6 = <b>${fmt(q)} C</b>`,lab:['q',{I:Math.max(0.1,Math.min(5,q/10)),t:10}]};}
+  const I=pick([0.8,1.6,3.2]),t=pick([1,2,5,10]);const q=I*t,N=q/E/1e19;return{text:`A current of <b class="I">${fmt(I)} A</b> flows for <b class="T">${t} s</b>. How many electrons pass? Answer as a number × 10¹⁹.`,ans:N,unit:'× 10¹⁹',hint:'First q = I × t, then N = q ÷ e.',sol:`q = ${fmt(I)} × ${t} = ${fmt(q)} C<br>N = q ÷ e = ${fmt(q)} ÷ (1.6 × 10⁻¹⁹) = <b>${fmt(N)} × 10¹⁹</b> electrons`,lab:['q',{I,t}]};},
+ concept(){return pick([
+  {text:'The current stays the same, but the time is doubled. What happens to the charge that passes?',opts:['It doubles','It halves','It stays the same','It quadruples'],a:0,sol:'q = I × t. Same I, twice the t → twice the q.',lab:['q',{I:2,t:20}]},
+  {text:'The same charge passes through wire A in 4 s and through wire B in 8 s. Which carries the larger current?',opts:['Wire A, twice as large','Wire B, twice as large','They are equal','Can’t tell'],a:0,sol:'I = q ÷ t. Same q in half the time → twice the current. A has the larger current.',lab:['I',{q:16,t:4}]},
+  {text:'What is 1 coulomb?',opts:['The charge passing when 1 A flows for 1 s','The current when 1 C flows for 1 min','The charge of one electron','1 ampere per second'],a:0,sol:'1 C = 1 A × 1 s.',lab:['q',{I:1,t:1}]},
+  {text:'A current of 2 A means that…',opts:['2 C pass a point every second','2 electrons pass every second','2 C pass every minute','The wire holds 2 C'],a:0,sol:'I = q ÷ t, so 2 A = 2 C every second.',lab:['q',{I:2,t:1}]},
+  {text:'You must find q for 3 A flowing for 2 minutes. A classmate writes q = 3 × 2 = 6 C. What went wrong?',opts:['Time must be in seconds: 120 s, so q = 360 C','Nothing, 6 C is right','It should be 3 ÷ 2 = 1.5 C','It should be 2 ÷ 3 C'],a:0,sol:'2 min = 120 s → q = 3 × 120 = 360 C.',lab:['q',{I:3,t:120}]},
+  {text:'To move a fixed amount of charge in half the time, the current must be…',opts:['Doubled','Halved','The same','Four times bigger'],a:0,sol:'I = q ÷ t. Halve t with q fixed → I doubles.',lab:['I',{q:20,t:5}]}
+ ]);}
+};
+document.querySelectorAll('#types .chip').forEach(b=>b.onclick=()=>{P_.type=b.dataset.t;document.querySelectorAll('#types .chip').forEach(x=>x.classList.toggle('on',x===b));next();});
+function next(){const keys=Object.keys(GEN);const k=P_.type==='all'?pick(keys):P_.type;let p=GEN[k]();
+ if(p.opts){const order=p.opts.map((o,i)=>i).sort(()=>Math.random()-.5);p={...p,opts:order.map(i=>p.opts[i]),a:order.indexOf(p.a)};}
+ P_.cur=p;P_.answered=false;$('qtext').innerHTML=p.text;$('fb').innerHTML='';$('sol').style.display='none';
+ $('sol').innerHTML=p.sol;
+ if(p.opts){$('qarea').innerHTML=p.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(P_.answered)return;P_.answered=true;P_.total++;const i=+b.dataset.i;
+   if(i===p.a){P_.right++;b.classList.add('right');$('fb').innerHTML='<span class="ok">Correct!</span> '+p.sol;}
+   else{b.classList.add('wrong');document.querySelector(`.opt[data-i="${p.a}"]`).classList.add('right');$('fb').innerHTML='<span class="bad">Not quite.</span> '+p.sol;}
+   score();});}
+ else{$('qarea').innerHTML=`<div class="ans"><input id="ain" inputmode="decimal" placeholder="answer"><span style="font:600 15px 'JetBrains Mono'">${p.unit}</span><button class="btn" id="chk">Check</button></div>`;
+  $('chk').onclick=check;$('ain').onkeydown=e=>{if(e.key==='Enter')check();};}}
+function check(){const p=P_.cur;const v=parseFloat($('ain').value.replace(',','.'));if(isNaN(v))return;
+ const ok=Math.abs(v-p.ans)<=Math.max(0.011,Math.abs(p.ans)*0.01);
+ if(!P_.answered){P_.answered=true;P_.total++;if(ok)P_.right++;score();}
+ $('fb').innerHTML=ok?`<span class="ok">Correct! ${fmt(p.ans)} ${p.unit}</span>`:`<span class="bad">Not quite. Try again, or open the hint.</span>`;
+ if(ok){$('sol').style.display='block';}}
+function score(){$('score').textContent=`${P_.right} / ${P_.total}`;}
+$('hintB').onclick=()=>{const p=P_.cur;$('fb').innerHTML='💡 '+(p.hint||'Write the formula: q = I × t, then rearrange.');};
+$('solB').onclick=()=>{$('sol').style.display='block';};
+$('labB').onclick=()=>{const [m,v]=P_.cur.lab;setLab(m,v);window.scrollTo({top:0,behavior:'smooth'});};
+$('nextB').onclick=next;
+
+setMode('q');next();
+</script>
+</body></html>
