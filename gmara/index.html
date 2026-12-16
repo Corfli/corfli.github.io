@@ -1,0 +1,198 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemara: Sukkah 25–26</title>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#f7f5ef;color:#2a2a2a}
+.he{font-family:'Frank Ruhl Libre',serif;direction:rtl;unicode-bidi:isolate}
+header{background:linear-gradient(135deg,#2f5d50,#4a7c59);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;font-size:12px;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#ece7da;position:sticky;top:0;z-index:5}
+nav button{border:0;background:#fff;padding:7px 11px;border-radius:18px;font-weight:600;cursor:pointer;font-size:13px;color:#2f5d50}
+nav button.on{background:#2f5d50;color:#fff}
+section{display:none;padding:14px}section.on{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin-bottom:10px}
+.legend span{padding:3px 8px;border-radius:10px}
+.sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.sel button{border:1px solid #2f5d50;background:#fff;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px}
+.sel button.on{background:#d9eadf}
+.flow{display:flex;flex-direction:column;align-items:center}
+.node{width:92%;max-width:600px;border-radius:10px;padding:9px 12px;border-left:6px solid;background:#fff;box-shadow:0 1px 3px #0002;cursor:pointer;transition:.2s}
+.node:hover{transform:scale(1.01)}
+.node .tag{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.node .t{font-size:16px;margin:3px 0}.node .e{font-size:13px;color:#444}
+.node .r{display:none;margin-top:6px;padding:6px 8px;background:#fff8e1;border-radius:6px;font-size:13px}
+.node.open .r{display:block}
+.arrow{font-size:18px;color:#999;line-height:20px}
+.Q{border-color:#3b6fb6}.Q .tag{color:#3b6fb6}
+.A{border-color:#3f9a5a}.A .tag{color:#3f9a5a}
+.K{border-color:#c94b4b}.K .tag{color:#c94b4b}
+.C{border-color:#d4a017;background:#fffbea}.C .tag{color:#a67c00}
+.S{border-color:#8a5bb8}.S .tag{color:#8a5bb8}
+.split{display:flex;gap:10px;width:92%;max-width:600px}.split .node{width:50%}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px;margin-bottom:14px}
+th,td{border:1px solid #ddd;padding:7px;text-align:center}th{background:#2f5d50;color:#fff}
+.ex{background:#e3f4e8;color:#1e6b35;font-weight:700}.ob{background:#fde6e6;color:#a12b2b;font-weight:700}
+h3{color:#2f5d50;margin:8px 0}
+.card-wrap{perspective:1000px;display:flex;justify-content:center}
+.card{width:340px;height:200px;position:relative;transform-style:preserve-3d;transition:.5s;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;box-shadow:0 3px 10px #0003}
+.front{background:#fff;font-size:32px}.back{background:#2f5d50;color:#fff;transform:rotateY(180deg);font-size:15px}
+.ctrl{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ctrl button{border:0;padding:8px 13px;border-radius:8px;cursor:pointer;font-weight:600}
+.b1{background:#ddd}.b2{background:#3f9a5a;color:#fff}.b3{background:#c94b4b;color:#fff}
+.prog{text-align:center;font-size:12px;color:#666;margin-top:8px}
+.q{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px #0002}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid #ccc;background:#fafafa;padding:7px 9px;margin:4px 0;border-radius:7px;cursor:pointer;font-size:13px}
+.opt.right{background:#d7f0de;border-color:#3f9a5a}.opt.wrong{background:#f8d7d7;border-color:#c94b4b}
+.why{display:none;font-size:12px;color:#555;margin-top:6px}.q.done .why{display:block}
+#score{position:sticky;top:48px;background:#2f5d50;color:#fff;padding:6px 10px;border-radius:8px;display:inline-block;margin-bottom:10px;font-weight:700}
+.tip{font-size:12px;color:#666;margin-bottom:8px}
+</style></head><body>
+<header><h1><span class="he">סוכה כה. – כו:</span> · with Rashi</h1><p>Argument maps · charts · flashcards · practice quiz. Click any node to see Rashi.</p></header>
+<nav><button class="on" data-s="maps">🧭 Argument Maps</button><button data-s="charts">📊 Charts</button><button data-s="cards">🃏 Flashcards</button><button data-s="quiz">✅ Quiz</button></nav>
+
+<section id="maps" class="on">
+<div class="legend"><span style="background:#e2ebf7">❓ Question</span><span style="background:#e3f4e8">✔ Answer</span><span style="background:#fde6e6">⚔ Challenge (קושיא)</span><span style="background:#fff3c4">★ Conclusion</span><span style="background:#efe6f7">📜 Story / Source</span></div>
+<div class="sel" id="sel"></div><div class="flow" id="flow"></div>
+</section>
+
+<section id="charts">
+<h3>Who is exempt? (<span class="he">משנה / ברייתא כו.</span>)</h3>
+<table><tr><th>Who</th><th>Day</th><th>Night</th></tr>
+<tr><td>Travelers by day <span class="he">הולכי דרכים ביום</span></td><td class="ex">Exempt</td><td class="ob">Obligated</td></tr>
+<tr><td>Travelers by night</td><td class="ob">Obligated</td><td class="ex">Exempt</td></tr>
+<tr><td>Travelers day & night</td><td class="ex">Exempt</td><td class="ex">Exempt</td></tr>
+<tr><td>Going for a mitzvah <span class="he">שלוחי מצוה</span></td><td class="ex">Exempt</td><td class="ex">Exempt</td></tr>
+<tr><td>City guards by day</td><td class="ex">Exempt</td><td class="ob">Obligated</td></tr>
+<tr><td>City guards by night</td><td class="ob">Obligated</td><td class="ex">Exempt</td></tr>
+<tr><td>Guards of gardens & orchards</td><td class="ex">Exempt</td><td class="ex">Exempt</td></tr></table>
+
+<h3>Who else is exempt from sukkah?</h3>
+<table><tr><th>Person</th><th>Himself</th><th>His attendants</th><th>Why</th></tr>
+<tr><td>חולה <small>(even eye/head pain)</small></td><td class="ex">Exempt</td><td class="ex">Exempt</td><td>Mishnah: חולין ומשמשיהן</td></tr>
+<tr><td>מצטער</td><td class="ex">Exempt</td><td class="ob">Obligated</td><td>Rava: מצטער פטור</td></tr>
+<tr><td>אבל</td><td class="ob">Obligated</td><td>—</td><td>He should calm himself</td></tr>
+<tr><td>חתן</td><td class="ex">Exempt 7 days</td><td>—</td><td>Simchah</td></tr>
+<tr><td>שושבינין / בני החופה</td><td>Tanna Kamma: Exempt<br>R. Shila: Obligated</td><td>—</td><td>Simchah</td></tr></table>
+
+<h3>Guards: Abaye vs. Rava</h3>
+<table><tr><th></th><th>Abaye</th><th>Rava</th></tr>
+<tr><td>Reason</td><td class="he">תשבו כעין תדורו</td><td class="he">פרצה קוראה לגנב</td></tr>
+<tr><td>Meaning</td><td>Dwell in the sukkah like at home. You wouldn't move your home to a guard post.</td><td>If he sits in the sukkah, the thief comes in from the other side.</td></tr>
+<tr><td>Guarding one כרי פירות</td><td class="ex">Exempt</td><td class="ob">Obligated</td></tr></table>
+
+<h3>Casual (עראי) outside the sukkah</h3>
+<table><tr><th>Activity</th><th>Casual outside the sukkah?</th></tr>
+<tr><td>Eating / drinking</td><td class="ex">Allowed</td></tr>
+<tr><td>Sleeping</td><td class="ob">Forbidden: גזירה שמא ירדם (Rav Ashi)</td></tr></table>
+</section>
+
+<section id="cards">
+<div class="tip">Tap the card to flip it. "Know it" removes the card from the deck; "Again" sends it to the back.</div>
+<div class="card-wrap"><div class="card" id="card"><div class="face front he" id="cf"></div><div class="face back" id="cb"></div></div></div>
+<div class="ctrl"><button class="b1" id="shuf">🔀 Shuffle</button><button class="b3" id="again">↺ Again</button><button class="b2" id="know">✔ Know it</button><button class="b1" id="reset">Reset</button></div>
+<div class="prog" id="prog"></div>
+</section>
+
+<section id="quiz"><div id="score">Score: 0 / 0</div><div id="qs"></div></section>
+
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.s).classList.add('on')});
+
+const maps={
+"1. Source for עוסק במצוה פטור (כה.)":[
+["S","Mishnah","שלוחי מצוה פטורין מן הסוכה","Messengers on a mitzvah are exempt from sukkah.","Rashi: such as people going to learn Torah, to greet their rebbe, or to redeem captives."],
+["Q","Question","מנא הני מילי?","Where do we learn this?"],
+["A","Baraisa (Shema)","בשבתך בביתך – פרט לעוסק במצוה · ובלכתך בדרך – פרט לחתן","The verse excludes someone busy with a mitzvah, and a chassan.","Someone marrying a besulah is exempt; someone marrying an almanah is obligated."],
+["Q","Question","מאי משמע?","How do the words imply this?"],
+["A","Rav Huna","מה דרך רשות – אף כל רשות","Like the road (optional), so every optional activity obligates. A mitzvah activity exempts."],
+["K","Challenge","Maybe the verse also includes someone walking to a mitzvah?",""],
+["A","Answer","בלכת ⟵ בלכתך","It could have said 'בלכת'. 'בלכתך' means YOUR own going obligates; going for a mitzvah exempts."],
+["K","Challenge","Then someone marrying an almanah should also be exempt!",""],
+["A","Answer","הכא טריד – הכא לא טריד","The besulah's groom is preoccupied; the almanah's is not.","Rashi: he is worried about the בתולים (that he may not find his wife a besulah)."],
+["K","Challenge","Then someone whose ship sank should be exempt too!","But Rav: an אבל is obligated in all mitzvos except tefillin, which are called 'פאר'."],
+["C","Conclusion","טירדא דמצוה פוטרת · טירדא דרשות לא","Only preoccupation from a mitzvah exempts. Preoccupation from a personal matter does not."]],
+"2. The people impure at Pesach (כה.–כה:)":[
+["S","Source","ויהי אנשים אשר היו טמאים לנפש אדם","Bamidbar 9: people impure from a dead body couldn't bring the Korban Pesach."],
+["Q","Question","Who were they?",""],
+["A","R. Yose HaGelili","נושאי ארונו של יוסף","Carriers of Yosef's coffin."],
+["A","R. Akiva","מישאל ואלצפן","They carried out Nadav & Avihu."],
+["K","R. Yitzchak's challenge","They had time to become pure!","Both groups had enough time to become pure before Pesach."],
+["A","R. Yitzchak","עוסקין במת מצוה שחל שביעי שלהן להיות בערב פסח","People busy with a מת מצוה whose 7th day fell on Erev Pesach."],
+["C","Conclusion","עוסק במצוה פטור מן המצוה","They were busy with a mitzvah, so they were exempt from Pesach."]],
+"3. אבל in the sukkah (כה:)":[
+["A","Rav","אבל חייב בסוכה","A mourner is obligated in sukkah."],
+["Q","Question","פשיטא!","Obviously!"],
+["K","You might think","He is a מצטער (Rava: מצטער פטור)","So you might think he is exempt."],
+["A","Answer","התם צערא דממילא – הכא איהו דקא מצער נפשיה","A מצטער suffers because of the sukkah. A mourner causes his own suffering."],
+["C","Conclusion","איבעי ליה ליתובי דעתיה","He should calm himself, so he is obligated."]],
+"4. חתן & בני החופה (כה:)":[
+["S","Baraisa","חתן ושושבינין וכל בני החופה פטורין מן הסוכה כל שבעת ימים","Exempt all 7 days.","Rashi: בני החופה are the chassan's friends who take part in his simchah."],
+["Q","Question","Why? Because of simchah. But they could eat in the sukkah and rejoice there!",""],
+["A","Answer","אין שמחה אלא בחופה","Real simchah happens only at the chuppah."],
+["K","Challenge","Then eat in the sukkah and rejoice in the chuppah!",""],
+["A","Answer","אין שמחה אלא במקום סעודה","Simchah happens only where the meal is."],
+["K","Challenge","Then make the chuppah in the sukkah!",""],
+["SPLIT",["A","Abaye","משום ייחוד","The sukkah isn't private, so he can't be alone with his kallah."],["A","Rava","משום צערא דחתן","The chassan would be uncomfortable there."]],
+["C","Halachah","Exempt from tefillah & tefillin · Obligated in krias shema","R. Shila: the chassan is exempt; the shushvinin are obligated."]],
+"5. חולה vs. מצטער (כו.)":[
+["S","Mishnah","חולין ומשמשיהן פטורין מן הסוכה","Sick people and their attendants are exempt."],
+["A","Baraisa","Even a חולה שאין בו סכנה","Even with eye pain or a headache."],
+["S","Story","RSBG: חשתי בעיני בקיסרי","R. Yose b'Rebbi allowed him and his attendant to sleep outside the sukkah."],
+["A","Rava","מצטער פטור מן הסוכה","Someone the sukkah makes uncomfortable is exempt."],
+["K","Challenge","The Mishnah says only חולין are exempt!",""],
+["C","Answer","חולה – הוא ומשמשיו פטורין · מצטער – הוא פטור ולא משמשיו","A sick person and his attendants are exempt. A מצטער is exempt but his attendants are not."]],
+"6. Guards & travelers (כו.)":[
+["S","Baraisa","הולכי דרכים / שומרי העיר / שומרי גנות ופרדסים","See the chart tab."],
+["Q","Question","Why are guards of gardens exempt?",""],
+["SPLIT",["A","Abaye","תשבו כעין תדורו","You wouldn't move your home to a guard post."],["A","Rava","פרצה קוראה לגנב","If he sits in a sukkah, the thief comes from the other side."]],
+["Q","Question","מאי בינייהו?","What is the practical difference?"],
+["C","Answer","דמנטר כרי פירות","Guarding one pile of produce: Abaye says exempt; Rava says obligated (he can sit right next to it)."],
+["S","Story","שלוחי מצוה אנן ופטירין","Rav Chisda & Rabbah b. Rav Huna slept on the bank of the Sura river when visiting the Reish Galusa."]],
+"7. Eating vs. sleeping casually (כו.–כו:)":[
+["S","Mishnah","אוכלין ושותין עראי חוץ לסוכה","You may eat and drink casually outside the sukkah."],
+["Q","Inference","But not sleeping, even casually",""],
+["Q","Question","מאי טעמא?","Why is sleeping different?"],
+["C","Rav Ashi","גזירה שמא ירדם","A short nap may turn into a deep sleep."],
+["S","Mishnah (כו:)","RYbZ was given food to taste; R. Gamliel was given 2 dates and a bucket of water","They said: 'Take them up to the sukkah.' R. Tzadok ate less than a כביצה outside the sukkah and did not say a bracha after it."]]
+};
+const sel=document.getElementById('sel'),flow=document.getElementById('flow');
+function nodeHTML(n){const[c,tag,t,e,r]=n;return `<div class="node ${c}" onclick="this.classList.toggle('open')"><div class="tag">${tag}${r?' · 📖 Rashi':''}</div><div class="t he">${t}</div>${e?`<div class="e">${e}</div>`:''}${r?`<div class="r">${r}</div>`:''}</div>`}
+function show(k){[...sel.children].forEach(b=>b.classList.toggle('on',b.textContent==k));flow.innerHTML=maps[k].map((n,i)=>(i?'<div class="arrow">▼</div>':'')+(n[0]=='SPLIT'?`<div class="split">${nodeHTML(n[1])}${nodeHTML(n[2])}</div>`:nodeHTML(n))).join('')}
+Object.keys(maps).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);sel.appendChild(b)});show(Object.keys(maps)[0]);
+
+const cardsAll=[["שלוחי מצוה","Messengers on a mitzvah errand (Rashi: learning Torah, greeting one's rebbe, redeeming captives)"],["עוסק במצוה","Someone busy with a mitzvah. Exempt from other mitzvos"],["מנא הני מילי","Where do we learn this?"],["מאי משמע","How does the verse imply it?"],["רשות","Optional / non-mitzvah"],["טריד","Preoccupied, distracted"],["טירדא דמצוה","Preoccupation from a mitzvah. It exempts"],["טירדא דרשות","Preoccupation from a personal matter. It does not exempt"],["טבעה ספינתו","His ship sank"],["פאר","'Glory', meaning tefillin. A mourner doesn't wear them"],["מת מצוה","An unattended corpse that everyone must bury"],["פשיטא","Obviously!"],["מצטער","Someone the sukkah makes uncomfortable. Exempt, but not his attendants"],["צערא דממילא","Suffering that comes on its own"],["ליתובי דעתיה","To calm himself"],["שושבינין","Groomsmen"],["בני החופה","The chassan's friends at the wedding"],["ייחוד","Privacy with the kallah"],["משמשיהן","Their attendants"],["הולכי דרכים","Travelers"],["כעין תדורו","Like you live at home"],["פרצה קוראה לגנב","A breach invites the thief"],["כרי פירות","A pile of produce"],["מאי בינייהו","What is the practical difference?"],["עראי","Casual / temporary"],["קבע","Fixed / regular"],["שמא ירדם","Lest he fall into a deep sleep"],["גזירה","A rabbinic preventive decree"],["אגודא דסורא","The bank of the Sura river"],["ריש גלותא","The Exilarch"]];
+let deck=[],i=0;const card=document.getElementById('card');
+function reset(){deck=cardsAll.slice();i=0;render()}
+function render(){card.classList.remove('flip');if(!deck.length){document.getElementById('cf').textContent='🎉';document.getElementById('cb').textContent='All done!';document.getElementById('prog').textContent='All '+cardsAll.length+' known';return}
+setTimeout(()=>{document.getElementById('cf').textContent=deck[0][0];document.getElementById('cb').textContent=deck[0][1]},150);document.getElementById('prog').textContent=`${cardsAll.length-deck.length} known · ${deck.length} left`}
+card.onclick=()=>card.classList.toggle('flip');
+document.getElementById('know').onclick=()=>{deck.shift();render()};
+document.getElementById('again').onclick=()=>{deck.push(deck.shift());render()};
+document.getElementById('shuf').onclick=()=>{deck.sort(()=>Math.random()-.5);render()};
+document.getElementById('reset').onclick=reset;reset();
+
+const Q=[
+["What is the source that עוסק במצוה פטור מן המצוה?",["בשבתך בביתך","ושמרתם את המצות","בסוכות תשבו","ושננתם לבניך"],0,"The Shema verse: בשבתך בביתך – פרט לעוסק במצוה."],
+["Which word teaches that only YOUR own going obligates?",["בדרך","בלכתך (instead of בלכת)","בשבתך","בביתך"],1,"It could have said בלכת. The extra ך means your own optional going."],
+["Who taught מה דרך רשות אף כל רשות?",["Rav Huna","Rava","Abaye","Rav Ashi"],0,"Rav Huna."],
+["Why is someone marrying a besulah exempt but not someone marrying an almanah?",["The wedding is longer","He is preoccupied (טריד)","The kesubah is larger","The Torah says so explicitly"],1,"Rashi: he is worried about the בתולים."],
+["How is the 'ship sank' challenge answered?",["He is also exempt","Preoccupation from a mitzvah exempts; from a personal matter it does not","Only on Shabbos","Only if he is a mourner"],1,"טירדא דמצוה vs. טירדא דרשות."],
+["From which mitzvah is an אבל exempt?",["Sukkah","Krias shema","Tefillin (called פאר)","Lulav"],2,"Rav: an אבל is obligated in all mitzvos except tefillin."],
+["According to R. Akiva, who were the people impure at Pesach?",["Carriers of Yosef's coffin","Mishael & Eltzafan","People busy with a מת מצוה","Kohanim"],1,"They carried out Nadav & Avihu."],
+["According to R. Yitzchak, who were they?",["Carriers of Yosef's coffin","Mishael & Eltzafan","People busy with a מת מצוה whose 7th day fell on Erev Pesach","Leviim"],2,"The others would have had time to become pure."],
+["Why is an אבל obligated in sukkah even though מצטער פטור?",["He isn't really sad","He causes his own suffering, so he should calm himself","Mourning doesn't apply on Yom Tov","Because of tefillin"],1,"צערא דממילא vs. suffering he causes himself."],
+["For how long are a chassan and his friends exempt from sukkah?",["One day","Three days","All 7 days","Only the first night"],2,"Because of simchah."],
+["Abaye: why can't the chuppah be in the sukkah?",["צערא דחתן","ייחוד","It's too small","Kavod"],1,"Rava says צערא דחתן."],
+["Which mitzvah are a chassan and his friends obligated in?",["Tefillah","Tefillin","Krias shema","None"],2,"They are exempt from tefillah and tefillin."],
+["What is the difference between a חולה and a מצטער?",["None","A חולה's attendants are also exempt; a מצטער's are not","A מצטער's attendants are exempt","A חולה is obligated at night"],1,"Rava's answer to the Mishnah."],
+["What is Rava's reason that garden guards are exempt?",["תשבו כעין תדורו","פרצה קוראה לגנב","They are שלוחי מצוה","They are מצטערים"],1,"Abaye's reason is תשבו כעין תדורו."],
+["What is the practical difference between Abaye and Rava about guards?",["Guarding a כרי פירות","Guarding a city","Guarding at night","Guarding a vineyard"],0,"Abaye says exempt; Rava says obligated."],
+["Where did Rav Chisda and Rabbah b. Rav Huna sleep?",["In a sukkah on a boat","On the bank of the Sura river","In the Reish Galusa's house","In the beis midrash"],1,"שלוחי מצוה אנן ופטירין."],
+["Why is someone not allowed to sleep casually outside the sukkah?",["Because of the chill","גזירה שמא ירדם","It's disrespectful","Because of tefillin"],1,"Rav Ashi."],
+["Who allowed RSBG to sleep outside the sukkah because of eye pain?",["R. Yose b'Rebbi","Rava","R. Akiva","Rav"],0,"In Caesarea; he and his attendant."]];
+let sc=0,done=0;const qs=document.getElementById('qs');
+Q.forEach((q,n)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<div class="qt">${n+1}. ${q[0]}</div>`+q[1].map((o,j)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+j)}) ${o}</button>`).join('')+`<div class="why">💡 ${q[3]}</div>`;
+d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');done++;const j=+b.dataset.j;if(j==q[2])sc++;else b.classList.add('wrong');d.querySelectorAll('.opt')[q[2]].classList.add('right');document.getElementById('score').textContent=`Score: ${sc} / ${done}  (of ${Q.length})`});qs.appendChild(d)});
+</script></body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מדעים: חזרה למבחן</title>
+<link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Rubik',Arial,sans-serif;margin:0;background:#f6f8fc;color:#1e293b;font-size:15px}
+.wrap{max-width:700px;margin:auto;padding:12px}
+h1{font-size:22px;margin:4px 0 10px;text-align:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.tab{border:none;background:#e2e8f0;padding:8px 12px;border-radius:20px;cursor:pointer;font-family:inherit;font-size:14px}
+.tab.on{background:#4f46e5;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0001}
+.panel.on{display:block}
+h2{font-size:18px;margin:0 0 8px;color:#4338ca}
+h3{font-size:15px;margin:12px 0 6px}
+.box{background:#eef2ff;border-radius:10px;padding:10px;margin:8px 0}
+.warn{background:#fff7ed;border-right:4px solid #f97316}
+.tip{background:#ecfdf5;border-right:4px solid #10b981}
+button.b{border:none;background:#4f46e5;color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-family:inherit;margin:3px}
+button.b.sec{background:#e2e8f0;color:#1e293b}
+button.b.sel{background:#f59e0b;color:#fff}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1;min-width:250px}
+ol,ul{padding-right:20px;margin:6px 0}
+li{margin:3px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.card{border:1px solid #e2e8f0;border-radius:10px;padding:9px;background:#fafbff}
+.card b{color:#4338ca}
+.small{font-size:13px;color:#475569}
+.mix{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #eee;padding:6px 0;flex-wrap:wrap}
+select,input{font-family:inherit;font-size:15px;padding:5px;border-radius:6px;border:1px solid #cbd5e1}
+.ok{color:#059669;font-weight:700}.bad{color:#dc2626;font-weight:700}
+.atom{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin:1px;border:1px solid #0003;font-family:Arial}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #e2e8f0;padding:5px;text-align:center}
+th{background:#eef2ff}
+.flash{perspective:600px;height:110px;cursor:pointer}
+.fin{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.f .fin{transform:rotateY(180deg)}
+.fs{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center}
+.front{background:#4f46e5;color:#fff;font-size:18px;font-weight:700}
+.back{background:#fef3c7;transform:rotateY(180deg);font-size:13.5px}
+.q{border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin:8px 0}
+.opt{display:block;width:100%;text-align:right;border:1px solid #cbd5e1;background:#fff;padding:7px;border-radius:8px;margin:4px 0;cursor:pointer;font-family:inherit;font-size:14px}
+.opt.r{background:#d1fae5;border-color:#10b981}.opt.w{background:#fee2e2;border-color:#ef4444}
+.exp{font-size:13px;color:#334155;margin-top:4px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🧪 חזרה למבחן במדעים</h1>
+<div class="tabs">
+<button class="tab on" data-t="p1">🎨 כרומטוגרפיה</button>
+<button class="tab" data-t="p2">🔀 הפרדת תערובות</button>
+<button class="tab" data-t="p3">⚛️ נוסחאות כימיות</button>
+<button class="tab" data-t="p4">🃏 כרטיסיות מושגים</button>
+<button class="tab" data-t="p5">✅ מבחן תרגול</button>
+</div>
+
+<!-- ========== כרומטוגרפיה ========== -->
+<div class="panel on" id="p1">
+<h2>כרומטוגרפיה של נייר</h2>
+<p>שיטה להפרדת <b>תערובת של חומרים צבעוניים</b> (למשל דיו של טוש) למרכיבים שלה.</p>
+<div class="row">
+<div class="col" style="text-align:center">
+<svg id="chs" width="270" height="410" viewBox="0 0 300 420"></svg>
+</div>
+<div class="col">
+<h3>נסו בעצמכם:</h3>
+<div>בחרו דיו:</div>
+<div id="inks"></div>
+<label style="display:block;margin:8px 0"><input type="checkbox" id="mist"> טעות נפוצה: הנקודה <b>מתחת</b> לפני הממס</label>
+<button class="b" id="go">▶ התחל</button><button class="b sec" id="rs">↺ איפוס</button>
+<div id="res" class="box" style="min-height:60px">לחצו "התחל" וצפו בממס עולה בנייר.</div>
+</div>
+</div>
+<h3>שלבי הניסוי</h3>
+<ol>
+<li>חותכים פס של <b>נייר סינון</b>.</li>
+<li>מסמנים <b>קו התחלה בעיפרון</b> כ-2 ס"מ מהתחתית (עיפרון לא מתמוסס בממס, עט כן!).</li>
+<li>שמים נקודה קטנה של דיו על הקו.</li>
+<li>טובלים את קצה הנייר בממס (מים / אלכוהול) כך ש<b>הנקודה מעל פני הממס</b>.</li>
+<li>הממס עולה בנייר (<b>נימיות</b>) ונושא איתו את מרכיבי הצבע.</li>
+<li>מוציאים לפני שהממס מגיע לקצה, מסמנים את <b>חזית הממס</b> ומייבשים. התוצאה נקראת <b>כרומטוגרמה</b>.</li>
+</ol>
+<div class="box tip"><b>למה הצבעים נפרדים?</b> לכל מרכיב יש <b>מסיסות שונה בממס</b> ו<b>משיכה שונה לנייר</b>.
+מרכיב שמתמוסס טוב בממס ונמשך פחות לנייר – עולה <b>גבוה יותר</b>.</div>
+<div class="box"><b>Rf (מקדם נדידה)</b> = מרחק שעבר הצבע ÷ מרחק שעבר הממס (מקו ההתחלה).
+תמיד בין 0 ל-1. לאותו חומר באותו ממס – אותו Rf, כך מזהים חומרים.</div>
+<div class="box warn"><b>מסקנות שכדאי לזכור:</b>
+<ul><li>נקודה אחת שלא התפרקה → כנראה <b>חומר טהור</b> (או שהממס לא מתאים).</li>
+<li>כמה כתמים → <b>תערובת</b>.</li>
+<li>טוש "פרמננטי" לא זז במים – צריך ממס אחר (אלכוהול).</li></ul></div>
+</div>
+
+<!-- ========== הפרדת תערובות ========== -->
+<div class="panel" id="p2">
+<h2>שיטות להפרדת תערובות</h2>
+<div class="row">
+<div class="col box"><b>חומר טהור</b> – סוג אחד של חלקיקים (מים מזוקקים, סוכר, ברזל). טמפ' רתיחה והתכה קבועות.</div>
+<div class="col box"><b>תערובת</b> – כמה חומרים יחד, כל אחד שומר על תכונותיו. אפשר להפריד בשיטות פיזיקליות.</div>
+</div>
+<div class="row">
+<div class="col box tip"><b>תערובת הומוגנית (תמיסה)</b> – נראית אחידה, אי אפשר לראות את המרכיבים. מי מלח, מיץ פטל, אוויר.</div>
+<div class="col box warn"><b>תערובת הטרוגנית</b> – רואים את המרכיבים בנפרד. חול ומים, שמן ומים, סלט.</div>
+</div>
+<p class="small">🔑 <b>הכלל:</b> כדי להפריד, מחפשים <b>תכונה שבה החומרים שונים</b> (גודל, מסיסות, טמפ' רתיחה, צפיפות, מגנטיות).</p>
+<div class="grid" id="mgrid"></div>
+<h3>🎯 משחק: איזו שיטה מתאימה?</h3>
+<div id="game"></div>
+<button class="b" id="chk">בדיקה</button> <span id="gsc"></span>
+</div>
+
+<!-- ========== נוסחאות ========== -->
+<div class="panel" id="p3">
+<h2>נוסחאות כימיות</h2>
+<div class="grid">
+<div class="card"><b>אטום</b> – החלקיק הבסיסי. מסמנים בסמל: H, O, C.</div>
+<div class="card"><b>מולקולה</b> – כמה אטומים קשורים יחד.</div>
+<div class="card"><b>יסוד</b> – סוג אחד של אטומים: <span class="ltr">O<sub>2</sub>, Fe, H<sub>2</sub></span></div>
+<div class="card"><b>תרכובת</b> – 2 סוגי אטומים או יותר: <span class="ltr">H<sub>2</sub>O, CO<sub>2</sub></span></div>
+<div class="card"><b>מספר קטן למטה (אינדקס)</b> – כמה אטומים מהסוג <b>שלפניו</b> במולקולה אחת.</div>
+<div class="card"><b>מספר גדול לפני (מקדם)</b> – כמה <b>מולקולות</b> יש. <span class="ltr">3H<sub>2</sub>O</span> = 3 מולקולות מים.</div>
+</div>
+<h3>🔬 מפרק נוסחאות – כתבו נוסחה או בחרו:</h3>
+<div id="fq"></div>
+<input id="fin" class="ltr" value="C6H12O6" style="width:160px;margin:6px 0"> <button class="b" id="fgo">פרק</button>
+<div id="fout" class="box"></div>
+<h3>🌱 בונוס: פוטוסינתזה – האטומים נשמרים!</h3>
+<div class="box" style="text-align:center"><span class="ltr" style="font-size:17px">6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub></span>
+<div id="photo" style="margin-top:6px"></div></div>
+<h3>נוסחאות שכדאי להכיר</h3>
+<table id="ftab"><tr><th>נוסחה</th><th>שם</th><th>יסודות</th><th>אטומים</th></tr></table>
+</div>
+
+<!-- ========== כרטיסיות ========== -->
+<div class="panel" id="p4">
+<h2>כרטיסיות – לחצו כדי להפוך</h2>
+<div class="grid" id="fc"></div>
+</div>
+
+<!-- ========== מבחן ========== -->
+<div class="panel" id="p5">
+<h2>מבחן תרגול</h2>
+<div id="score" class="box">ציון: 0 / 0</div>
+<div id="quiz"></div>
+<button class="b" id="qre">↺ התחל מחדש</button>
+</div>
+</div>
+
+<script>
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+t.classList.add('on');document.getElementById(t.dataset.t).classList.add('on');});
+
+const fmt=s=>'<span class="ltr">'+s.replace(/^(\d+)/,'<b>$1</b>').replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>')+'</span>';
+
+// ===== chromatography =====
+const INKS={
+'שחור':[{c:'#eab308',rf:.85,n:'צהוב'},{c:'#e11d48',rf:.58,n:'אדום'},{c:'#1d4ed8',rf:.3,n:'כחול'}],
+'ירוק':[{c:'#eab308',rf:.8,n:'צהוב'},{c:'#2563eb',rf:.35,n:'כחול'}],
+'סגול':[{c:'#ec4899',rf:.7,n:'ורוד'},{c:'#1e3a8a',rf:.4,n:'כחול כהה'}],
+'כחול (חומר טהור)':[{c:'#2563eb',rf:.5,n:'כחול'}],
+'טוש פרמננטי':[{c:'#111827',rf:0,n:'שחור'}]};
+const mix=a=>{if(a.length==1)return a[0].c;return '#222';};
+let ink='שחור',anim=null;
+const ib=document.getElementById('inks');
+Object.keys(INKS).forEach(k=>{const b=document.createElement('button');b.className='b sec';b.textContent=k;b.onclick=()=>{ink=k;[...ib.children].forEach(x=>x.className='b sec');b.className='b sel';reset();};ib.appendChild(b);if(k==ink)b.className='b sel';});
+const svg=document.getElementById('chs');
+const START=315,LEVEL=340,TOP=50,PX=26.5;
+function draw(t){
+const mistake=document.getElementById('mist').checked;
+const front=LEVEL-t*(LEVEL-TOP);
+const comps=INKS[ink];
+let h=`<line x1="90" y1="30" x2="210" y2="30" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+<rect x="60" y="${LEVEL}" width="180" height="60" fill="${mistake&&t>0?'rgba(80,80,160,'+(0.25+t*0.35)+')':'rgba(147,197,253,.55)'}"/>
+<rect x="120" y="30" width="60" height="335" fill="#fff" stroke="#94a3b8"/>
+<rect x="120" y="${front}" width="60" height="${365-front}" fill="rgba(96,165,250,.3)"/>
+<line x1="120" y1="${START}" x2="180" y2="${START}" stroke="#64748b" stroke-dasharray="4 3"/>
+<text x="185" y="${START+4}" font-size="11" fill="#475569" text-anchor="start">קו התחלה (עיפרון)</text>
+<text x="118" y="${LEVEL+14}" font-size="11" fill="#1e40af" text-anchor="end">ממס</text>
+<path d="M60 240 L60 400 L240 400 L240 240" fill="none" stroke="#334155" stroke-width="3"/>`;
+if(t>0.05&&!mistake)h+=`<line x1="118" y1="${front}" x2="182" y2="${front}" stroke="#2563eb" stroke-width="1.5"/><text x="185" y="${front+4}" font-size="11" fill="#2563eb" text-anchor="start">חזית הממס</text>`;
+if(mistake){h+=`<ellipse cx="150" cy="352" rx="7" ry="5" fill="${mix(comps)}" opacity="${Math.max(0,1-t*1.5)}"/>`;}
+else{
+comps.forEach(c=>{let d=front<START?c.rf*(START-front):0;let cy=START-d;let ry=5+d*.05;
+const sp=t<0.08?0:(c.rf==0?0:1);
+h+=`<ellipse cx="150" cy="${cy}" rx="${7+ (comps.length>1&&t>.15?3:0)}" ry="${ry}" fill="${(t<0.15&&comps.length>1)?mix(comps):c.c}" opacity=".9"/>`;});}
+svg.innerHTML=h;}
+function reset(){if(anim)cancelAnimationFrame(anim);draw(0);document.getElementById('res').innerHTML='לחצו "התחל" וצפו בממס עולה בנייר.';}
+document.getElementById('mist').onchange=reset;
+document.getElementById('rs').onclick=reset;
+document.getElementById('go').onclick=()=>{if(anim)cancelAnimationFrame(anim);const t0=performance.now();
+const step=n=>{let t=Math.min(1,(n-t0)/6000);draw(t);if(t<1)anim=requestAnimationFrame(step);else done();};anim=requestAnimationFrame(step);};
+function done(){const r=document.getElementById('res');const comps=INKS[ink];
+if(document.getElementById('mist').checked){r.innerHTML='<span class="bad">❌ הדיו התמוסס לתוך הממס בכוס!</span> לא התקבלה הפרדה. לכן הנקודה חייבת להיות <b>מעל</b> פני הממס.';return;}
+const dist=((START-TOP)/PX).toFixed(0);
+if(ink=='טוש פרמננטי'){r.innerHTML='הצבע <b>לא זז</b> – הוא לא מתמוסס במים. צריך ממס אחר (למשל אלכוהול).';return;}
+let s=`הממס עלה <b>${dist} ס"מ</b> מקו ההתחלה.<br>`;
+comps.forEach(c=>{s+=`<span style="color:${c.c};font-weight:700">●</span> ${c.n}: עלה ${(c.rf*dist).toFixed(1)} ס"מ → Rf = ${(c.rf*dist).toFixed(1)} ÷ ${dist} = <b>${c.rf.toFixed(2)}</b><br>`;});
+s+=comps.length>1?`<b>${comps.length} כתמים ⇐ הדיו הוא תערובת.</b> ה${comps[0].n} הכי מסיס בממס.`:'<b>כתם אחד ⇐ כנראה חומר טהור.</b>';
+r.innerHTML=s;}
+draw(0);
+
+// ===== separation =====
+const M=[
+{id:'filter',n:'סינון',i:'🧻',p:'מוצק שלא מתמוסס בנוזל',h:'שופכים דרך נייר סינון במשפך. המוצק נשאר על הנייר (<b>משקע</b>), הנוזל עובר (<b>תסנין</b>).',e:'חול ומים'},
+{id:'decant',n:'שיקוע והזגה',i:'🫗',p:'מוצק כבד שוקע',h:'מחכים שהמוצק ישקע ושופכים בזהירות את הנוזל מלמעלה.',e:'אדמה ומים'},
+{id:'evap',n:'אידוי',i:'♨️',p:'מוצק מומס – הנוזל מתאדה והמוצק לא',h:'מחממים עד שהנוזל מתאדה, המוצק נשאר. (הנוזל הולך לאיבוד)',e:'קבלת מלח ממי מלח'},
+{id:'distill',n:'זיקוק',i:'⚗️',p:'טמפרטורת רתיחה שונה',h:'מחממים, החומר עם טמפ\' הרתיחה הנמוכה מתאדה, האדים מתקררים במקרר והופכים לנוזל שנאסף בכלי אחר.',e:'מים טהורים ממי ים, אלכוהול ומים'},
+{id:'funnel',n:'משפך הפרדה',i:'🧪',p:'נוזלים שלא מתערבבים, צפיפות שונה',h:'הנוזל הצפוף יותר למטה. פותחים ברז ומוציאים אותו עד הגבול.',e:'שמן ומים'},
+{id:'magnet',n:'מגנט',i:'🧲',p:'תכונה מגנטית',h:'מעבירים מגנט, הברזל נמשך אליו.',e:'אבקת ברזל וגופרית'},
+{id:'sieve',n:'ניפוי',i:'🥣',p:'גודל חלקיקים (מוצקים)',h:'מעבירים דרך נפה: הקטנים עוברים, הגדולים נשארים.',e:'קמח ואורז'},
+{id:'chrom',n:'כרומטוגרפיה',i:'🎨',p:'מסיסות שונה + משיכה לנייר',h:'הממס עולה בנייר ומסיע כל מרכיב למרחק אחר.',e:'צבעים בדיו'},
+{id:'multi',n:'המסה + סינון + אידוי',i:'🔁',p:'אחד המוצקים מתמוסס והשני לא',h:'מוסיפים מים (המלח מתמוסס), מסננים (החול נשאר), מאדים את התסנין (מקבלים מלח).',e:'חול ומלח'}];
+document.getElementById('mgrid').innerHTML=M.map(m=>`<div class="card"><div style="font-size:20px">${m.i} <b>${m.n}</b></div><div class="small"><b>תכונה:</b> ${m.p}</div><div class="small">${m.h}</div><div class="small">📌 ${m.e}</div></div>`).join('');
+const G=[['חול ומים',['filter','decant']],['לקבל מלח ממי מלח',['evap']],['לקבל מים טהורים ממי ים',['distill']],['שמן ומים',['funnel']],['אבקת ברזל וגופרית',['magnet']],['צבעים בדיו של טוש',['chrom']],['אלכוהול ומים',['distill']],['אורז וקמח',['sieve']],['חול ומלח',['multi']]];
+document.getElementById('game').innerHTML=G.map((g,k)=>`<div class="mix"><span>${g[0]}</span><span><select id="g${k}"><option value="">בחרו…</option>${M.map(m=>`<option value="${m.id}">${m.n}</option>`).join('')}</select> <span id="gr${k}"></span></span></div>`).join('');
+document.getElementById('chk').onclick=()=>{let s=0;G.forEach((g,k)=>{const v=document.getElementById('g'+k).value;const ok=g[1].includes(v);if(ok)s++;
+document.getElementById('gr'+k).innerHTML=ok?'<span class="ok">✔</span>':'<span class="bad">✘ '+M.find(m=>m.id==g[1][0]).n+'</span>';});
+document.getElementById('gsc').innerHTML=`<b>${s} / ${G.length}</b>`;};
+
+// ===== formulas =====
+const E={H:['מימן','#fff','#000'],O:['חמצן','#ef4444','#fff'],C:['פחמן','#374151','#fff'],N:['חנקן','#3b82f6','#fff'],Na:['נתרן','#a855f7','#fff'],Cl:['כלור','#22c55e','#fff'],S:['גופרית','#facc15','#000'],Fe:['ברזל','#c2410c','#fff'],Ca:['סידן','#94a3b8','#000'],Mg:['מגנזיום','#14b8a6','#fff'],K:['אשלגן','#7c3aed','#fff'],Cu:['נחושת','#b45309','#fff'],Al:['אלומיניום','#cbd5e1','#000'],He:['הליום','#f9a8d4','#000'],P:['זרחן','#fb923c','#000'],Au:['זהב','#fbbf24','#000'],Ag:['כסף','#e5e7eb','#000']};
+function parse(str){str=str.replace(/\s/g,'');const m=str.match(/^(\d*)(.+)$/);if(!m)throw 0;const coef=m[1]?+m[1]:1;const s=m[2];
+const st=[{}];let i=0;const num=()=>{let n='';while(i<s.length&&/\d/.test(s[i]))n+=s[i++];return n?+n:1;};
+while(i<s.length){const ch=s[i];
+if(ch=='('){st.push({});i++;}
+else if(ch==')'){i++;const n=num();const top=st.pop();if(!st.length)throw 0;for(const k in top)st[st.length-1][k]=(st[st.length-1][k]||0)+top[k]*n;}
+else if(/[A-Z]/.test(ch)){let sym=ch;i++;if(i<s.length&&/[a-z]/.test(s[i]))sym+=s[i++];const n=num();st[st.length-1][sym]=(st[st.length-1][sym]||0)+n;}
+else throw 0;}
+if(st.length!=1)throw 0;return {coef,c:st[0]};}
+const atom=(s,n)=>{const e=E[s]||['?','#ddd','#000'];return Array(n).fill(`<span class="atom" style="background:${e[1]};color:${e[2]}">${s}</span>`).join('');};
+function show(f){const o=document.getElementById('fout');let p;try{p=parse(f);}catch(e){o.innerHTML='<span class="bad">נוסחה לא תקינה. שימו לב לאותיות גדולות/קטנות, למשל NaCl, CO2.</span>';return;}
+const ks=Object.keys(p.c);const per=ks.reduce((a,k)=>a+p.c[k],0);
+let h=`<div style="font-size:22px;text-align:center">${fmt(f.replace(/\s/g,''))}</div><table><tr><th>יסוד</th><th>אטומים במולקולה</th>${p.coef>1?'<th>סה"כ ('+p.coef+' מולקולות)</th>':''}<th></th></tr>`;
+ks.forEach(k=>{h+=`<tr><td><b class="ltr">${k}</b> ${(E[k]||['?'])[0]}</td><td>${p.c[k]}</td>${p.coef>1?'<td>'+p.c[k]+' × '+p.coef+' = <b>'+p.c[k]*p.coef+'</b></td>':''}<td style="text-align:left">${per<=30?atom(k,p.c[k]):''}</td></tr>`;});
+h+=`</table><ul><li>מספר <b>יסודות שונים</b>: <b>${ks.length}</b> → ${ks.length==1?'<b>יסוד</b>':'<b>תרכובת</b>'}</li><li>אטומים ב<b>מולקולה אחת</b>: ${ks.map(k=>p.c[k]).join(' + ')} = <b>${per}</b></li>`;
+if(p.coef>1)h+=`<li>מספר מולקולות: <b>${p.coef}</b>, סה"כ אטומים: ${per} × ${p.coef} = <b>${per*p.coef}</b></li>`;
+o.innerHTML=h+'</ul>';}
+const FQ=['H2O','2H2O','CO2','3CO2','O2','C6H12O6','NaCl','CH4','NH3','H2SO4','Ca(OH)2'];
+document.getElementById('fq').innerHTML=FQ.map(f=>`<button class="b sec" onclick="document.getElementById('fin').value='${f}';show('${f}')">${fmt(f)}</button>`).join('');
+document.getElementById('fgo').onclick=()=>show(document.getElementById('fin').value);
+document.getElementById('fin').onkeydown=e=>{if(e.key=='Enter')show(e.target.value);};
+show('C6H12O6');
+const side=a=>{const t={};a.forEach(f=>{const p=parse(f);for(const k in p.c)t[k]=(t[k]||0)+p.c[k]*p.coef;});return t;};
+const L=side(['6CO2','6H2O']),R=side(['C6H12O6','6O2']);
+document.getElementById('photo').innerHTML='<table><tr><th>יסוד</th><th>לפני התגובה</th><th>אחרי התגובה</th></tr>'+['C','H','O'].map(k=>`<tr><td>${k} ${E[k][0]}</td><td>${L[k]}</td><td>${R[k]} ✔</td></tr>`).join('')+'</table>';
+const T=[['H2O','מים'],['CO2','פחמן דו-חמצני'],['O2','חמצן'],['H2','מימן'],['N2','חנקן'],['C6H12O6','גלוקוז (סוכר)'],['NaCl','מלח בישול'],['CH4','מתאן'],['NH3','אמוניה'],['Fe','ברזל']];
+document.getElementById('ftab').innerHTML+=T.map(([f,n])=>{const p=parse(f);const k=Object.keys(p.c);return `<tr><td>${fmt(f)}</td><td>${n}</td><td>${k.length} ${k.length==1?'(יסוד)':'(תרכובת)'}</td><td>${k.reduce((a,x)=>a+p.c[x],0)}</td></tr>`;}).join('');
+
+// ===== flashcards =====
+const FC=[['תערובת','כמה חומרים יחד, כל אחד שומר על תכונותיו. אפשר להפריד.'],['חומר טהור','סוג אחד של חלקיקים. טמפ\' רתיחה/התכה קבועה.'],['תמיסה','תערובת הומוגנית: מומס + ממס. לדוגמה מי מלח.'],['ממס','החומר שבו מתמוססים (בדרך כלל מים).'],['מומס','החומר שמתמוסס (למשל מלח, סוכר).'],['הומוגנית','תערובת שנראית אחידה (מי סוכר, אוויר).'],['הטרוגנית','רואים את המרכיבים (חול ומים).'],['כרומטוגרמה','הנייר עם הכתמים בסוף ניסוי כרומטוגרפיה.'],['נימיות','עליית נוזל בצינורות דקים / בסיבי הנייר.'],['Rf','מרחק הצבע ÷ מרחק הממס. בין 0 ל-1.'],['תסנין','הנוזל שעבר דרך נייר הסינון.'],['משקע','המוצק שנשאר על נייר הסינון.'],['אטום','החלקיק הבסיסי של החומר (H, O, C).'],['מולקולה','קבוצת אטומים קשורים, למשל H₂O.'],['יסוד','חומר מסוג אחד של אטומים: O₂, Fe.'],['תרכובת','חומר משני סוגי אטומים או יותר: H₂O, CO₂.'],['אינדקס','המספר הקטן: כמה אטומים מהסוג שלפניו.'],['מקדם','המספר הגדול לפני: כמה מולקולות.']];
+document.getElementById('fc').innerHTML=FC.map(([a,b])=>`<div class="flash" onclick="this.classList.toggle('f')"><div class="fin"><div class="fs front">${a}</div><div class="fs back">${b}</div></div></div>`).join('');
+
+// ===== quiz =====
+const Q=[
+['למה מסמנים את קו ההתחלה בעיפרון ולא בעט?',['כי עיפרון יותר יפה','כי העיפרון לא מתמוסס בממס ולא יזוז','כי עט לא נדבק לנייר','אין הבדל'],1,'הדיו של עט עלול להתמוסס ולעלות עם הממס ולהתערבב בתוצאות.'],
+['מה יקרה אם נקודת הדיו תהיה מתחת לפני הממס?',['ההפרדה תהיה מהירה יותר','הדיו יתמוסס לתוך הממס בכוס ולא תהיה הפרדה','הצבעים יעלו גבוה יותר','לא יקרה כלום'],1,'הנקודה חייבת להיות מעל פני הממס.'],
+['בכרומטוגרמה, המרכיב שעלה הכי גבוה הוא זה ש…',['הכי מסיס בממס ונמשך הכי פחות לנייר','הכי כבד','נמשך הכי חזק לנייר','הכי כהה'],0,'מסיסות גבוהה בממס + משיכה חלשה לנייר = נדידה גבוהה.'],
+['הממס עלה 10 ס"מ וכתם צהוב עלה 4 ס"מ. מה ה-Rf?',['2.5','4','0.4','0.04'],2,'Rf = 4 ÷ 10 = 0.4'],
+['בכרומטוגרפיה של דיו התקבלו 3 כתמים. מה המסקנה?',['הדיו חומר טהור','הדיו תערובת של לפחות 3 חומרים','הניסוי נכשל','הממס הוא תערובת'],1,'כל כתם הוא מרכיב אחר.'],
+['איך מקבלים מים טהורים ממי ים?',['סינון','אידוי','זיקוק','מגנט'],2,'בזיקוק אוספים את האדים ומקררים אותם. באידוי המים הולכים לאיבוד.'],
+['איך מפרידים שמן ממים?',['משפך הפרדה','סינון','מגנט','ניפוי'],0,'הנוזלים לא מתערבבים ויש להם צפיפות שונה.'],
+['איך מפרידים אבקת ברזל מגופרית?',['אידוי','מגנט','זיקוק','כרומטוגרפיה'],1,'ברזל נמשך למגנט, גופרית לא.'],
+['זיקוק מבוסס על הבדל ב…',['צבע','מגנטיות','טמפרטורת רתיחה','גודל חלקיקים'],2,'החומר עם טמפ\' הרתיחה הנמוכה מתאדה קודם.'],
+['איך מפרידים חול ממלח?',['רק סינון','המסה במים, סינון, ואז אידוי','רק מגנט','רק זיקוק'],1,'המלח מתמוסס, החול נשאר בנייר הסינון, ואידוי מחזיר את המלח.'],
+['מי מלח הם…',['חומר טהור','תערובת הטרוגנית','תערובת הומוגנית (תמיסה)','יסוד'],2,'נראים אחידים, אי אפשר לראות את המלח.'],
+['כמה אטומים יש במולקולת מים H₂O?',['2','3','1','4'],1,'2 מימן + 1 חמצן = 3'],
+['כמה אטומים יש במולקולה אחת של גלוקוז C₆H₁₂O₆?',['3','18','24','12'],2,'6 + 12 + 6 = 24'],
+['כמה יסודות שונים יש ב-C₆H₁₂O₆?',['3','24','6','1'],0,'פחמן, מימן, חמצן.'],
+['מה המשמעות של 3 ב-3CO₂?',['3 אטומי פחמן במולקולה','3 מולקולות של CO₂','3 אטומי חמצן','3 יסודות'],1,'מקדם = מספר מולקולות.'],
+['כמה אטומים בסך הכול ב-3CO₂?',['3','6','9','5'],2,'במולקולה 3 אטומים × 3 מולקולות = 9'],
+['כמה אטומי חמצן יש ב-2H₂O?',['1','2','4','3'],1,'בכל מולקולה חמצן אחד × 2 = 2'],
+['O₂ הוא…',['תרכובת','יסוד','תערובת','מלח'],1,'יש בו רק סוג אחד של אטומים (חמצן).']];
+let sc=0,an=0;
+function quiz(){sc=0;an=0;document.getElementById('score').innerHTML='ציון: 0 / 0';
+document.getElementById('quiz').innerHTML=Q.map((q,k)=>`<div class="q"><b>${k+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="opt" data-q="${k}" data-j="${j}">${String.fromCharCode(1488+j)}. ${o}</button>`).join('')}<div class="exp" id="e${k}">💡 ${q[3]}</div></div>`).join('');
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.q,j=+b.dataset.j;const bs=document.querySelectorAll(`.opt[data-q="${k}"]`);if(bs[0].disabled)return;
+bs.forEach(x=>x.disabled=true);bs[Q[k][2]].classList.add('r');if(j!=Q[k][2])b.classList.add('w');else sc++;an++;
+document.getElementById('e'+k).style.display='block';
+document.getElementById('score').innerHTML=`ציון: <b>${sc} / ${an}</b>`+(an==Q.length?` — ${Math.round(sc/Q.length*100)}% ${sc/Q.length>=.85?'🎉 מצוין!':'כדאי לחזור על מה שטעיתם'}`:'');});}
+document.getElementById('qre').onclick=quiz;quiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כתיבת הוכחה – תרגול חכם</title>
+<style>
+:root{--blue:#1d4e89}
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#222;margin:0;padding:12px;line-height:1.6}
+.wrap{max-width:760px;margin:auto}
+h1{font-size:24px;color:var(--blue);margin:6px 0}
+h2{color:var(--blue);margin:26px 0 6px;border-bottom:3px solid var(--blue)}
+.top{position:sticky;top:0;z-index:30;background:#f4f6fa;padding:6px 0 8px}
+.bar{height:10px;background:#dde3ec;border-radius:5px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e8b57,#6cc070);transition:width .4s}
+details{background:#fff;border-radius:10px;padding:8px 12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+summary{cursor:pointer;font-weight:bold;color:var(--blue)}
+.claim{background:#fff;border-right:5px solid var(--blue);padding:10px 14px;border-radius:8px;margin:8px 0}
+.plan{background:#eef4ff}
+.fig{position:sticky;top:48px;z-index:20;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:4px;margin:10px 0;text-align:center}
+.fig svg{width:100%;max-height:190px}
+.step{background:#fff;border-radius:12px;padding:12px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);border:2px solid transparent;transition:.2s}
+.step.act{border-color:#9cc3f5}
+.step.ok{border-color:#6cc070;background:#f7fff7}
+.step.rev{border-color:#bbb;background:#fafafa}
+.part{display:inline-block;background:#8e44ad;color:#fff;border-radius:6px;padding:0 10px;font-size:14px;margin-bottom:6px}
+.num{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-left:8px;font-size:14px}
+.ok .num{background:#2e8b57}
+.st{float:left;font-size:20px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:6px 8px;background:#f3f6fb;border-radius:8px}
+.stmt{direction:ltr;unicode-bidi:isolate;font-family:"Times New Roman",serif;font-size:19px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.stmt.he{direction:rtl;font-family:Arial,sans-serif;font-size:16px}
+.stmt input{width:64px;font-size:18px;padding:3px 6px;border:2px solid #c9d2e0;border-radius:6px;text-align:center;direction:ltr;font-family:"Times New Roman",serif}
+.stmt input.ex{width:120px}
+select{font-size:15px;padding:4px;border:2px solid #c9d2e0;border-radius:6px;max-width:100%;background:#fff}
+.because{color:#555;font-size:14px;font-weight:bold}
+.good{border-color:#2e8b57!important;background:#eaffea!important}
+.bad{border-color:#d9534f!important;background:#fff0f0!important}
+.btns{margin-top:6px}
+button{border:none;border-radius:8px;padding:7px 14px;font-size:15px;cursor:pointer;margin-left:6px}
+.chk{background:var(--blue);color:#fff}
+.hnt{background:#f0a500}
+.hnt.ans{background:#777;color:#fff}
+.mini{padding:2px 9px;background:#e1e8f3;font-size:15px;margin:0}
+.box{margin-top:8px;border-radius:8px;padding:8px 10px;display:none}
+.fb{background:#fff4f4;border:1px solid #f0b4b4}
+.fb.yes{background:#eaffea;border-color:#9bd59b}
+.hint{background:#fff8e1;border:1px solid #f0c36d}
+.why{background:#eef4ff;border:1px solid #9cc3f5}
+.m{direction:ltr;unicode-bidi:isolate;font-family:"Times New Roman",serif;font-size:17px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px;margin-top:6px}
+th,td{border:1px solid #dde3ec;padding:6px 8px;text-align:right;vertical-align:top}
+th{background:var(--blue);color:#fff}
+.empty{color:#999;text-align:center}
+.qed{text-align:center;font-size:22px;font-weight:bold;color:#2e8b57;display:none;margin:10px}
+.tools li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><b>התקדמות: <span id="cnt">0</span>/<span id="tot"></span></b> &nbsp;·&nbsp; ⭐ בלי רמז: <span id="stars">0</span> &nbsp;<button class="mini" onclick="location.reload()">התחלה מחדש ↺</button><div class="bar"><i id="bar"></i></div></div>
+
+<h1>כתיבת הוכחה – תרגול עם בדיקה</h1>
+
+<details open><summary>איך משתמשים בדף?</summary>
+<ol>
+<li>בכל שלב משלימים את החסר <b>ובוחרים נימוק</b>. בהוכחה, כל טענה צריכה "למה".</li>
+<li><b>בדיקה ✔</b> בודקת את התשובה, ואם יש טעות היא מסבירה <b>מה לא נכון ולמה</b>.</li>
+<li>תקועים? <b>רמז 💡</b>. עדיין לא? <b>הצג תשובה 👀</b>.</li>
+<li>אחרי כל שלב נכון מופיע הסבר <b>"למה זה נכון?"</b>, וההוכחה שלכם נבנית בטבלה בסוף כל שאלה.</li>
+<li>השרטוט נשאר למעלה ומדגיש בצבע את מה שרלוונטי לשלב שאתם עובדים עליו.</li>
+</ol>
+כותבים באותיות אנגליות: <span class="m">AB</span>, <span class="m">ACD</span>. את α אפשר לכתוב גם כ־<span class="m">a</span> (או ללחוץ על הכפתור α). גם מקלדת בעברית עובדת 🙂
+</details>
+
+<details><summary>📐 איך כותבים הוכחה? (4 כללים)</summary>
+<ol>
+<li><b>כל שורה = טענה + נימוק.</b> אין טענה בלי "למה".</li>
+<li><b>נימוק מגיע רק מ:</b> נתון, הגדרה, משפט שלמדנו, או שלב קודם בהוכחה. לא "רואים בשרטוט"!</li>
+<li><b>חושבים מהסוף:</b> "מה אני צריך כדי להגיע למסקנה?" ובונים דרך אחורה עד הנתונים.</li>
+<li><b>מסמנים בשרטוט</b> כל דבר שכבר הוכחתם (צלעות שוות, זוויות שוות).</li>
+</ol>
+</details>
+
+<details><summary>🧰 ארגז הכלים: כל הנימוקים ומתי משתמשים בכל אחד</summary><ul class="tools" id="tools"></ul></details>
+
+<div id="q1"></div>
+<div id="q2"></div>
+</div>
+
+<script>
+const R={
+given:{t:'נתון',use:'העובדה כתובה במפורש בשאלה'},
+median:{t:'הגדרת תיכון (מגיע לאמצע הצלע)',use:'קטע יוצא מקודקוד לאמצע הצלע שמולו, ולכן מחלק אותה לשני חלקים שווים'},
+common:{t:'צלע משותפת',use:'אותה צלע שייכת לשני המשולשים'},
+base:{t:'במשולש שווה־שוקיים זוויות הבסיס שוות',use:'יודעים ששתי צלעות במשולש שוות, ומסיקים שהזוויות שמולן שוות'},
+isoDef:{t:'משולש עם שתי צלעות שוות הוא שווה־שוקיים',use:'הוכחנו ששתי צלעות שוות ורוצים לקבוע שהמשולש שווה־שוקיים'},
+ext:{t:'זווית חיצונית שווה לסכום שתי הפנימיות שאינן צמודות לה',use:'מחפשים זווית שנמצאת מחוץ למשולש וצמודה לאחת מזוויותיו'},
+sum:{t:'סכום הזוויות במשולש 180°',use:'מחשבים זווית (או זוג זוויות) מתוך הזוויות האחרות באותו משולש'},
+adj:{t:'זוויות צמודות משלימות ל־180°',use:'שתי זוויות יושבות זו ליד זו על אותו ישר'},
+vert:{t:'זוויות קודקודיות שוות',use:'שני ישרים נחתכים, והזוויות נמצאות זו מול זו'},
+par:{t:'זוויות מתחלפות/מתאימות בין ישרים מקבילים',use:'יודעים ששני ישרים מקבילים'},
+sss:{t:'חפיפה לפי צ.צ.צ',use:'יש שלוש צלעות שוות בהתאמה'},
+sas:{t:'חפיפה לפי צ.ז.צ',use:'יש שתי צלעות שוות והזווית שביניהן'},
+asa:{t:'חפיפה לפי ז.צ.ז',use:'יש שתי זוויות שוות והצלע שביניהן'},
+corr:{t:'במשולשים חופפים רכיבים מתאימים שווים',use:'כבר הוכחנו חפיפה ומסיקים ממנה צלע או זווית'},
+alg:{t:'חישוב (משלבים קודמים)',use:'מחשבים או מציבים מתוך שוויונות שכבר הוכחנו'}
+};
+const ORDER=['given','median','common','base','isoDef','ext','sum','adj','vert','par','sss','sas','asa','corr','alg'];
+const ROPTS=ORDER.map(k=>`<option value="${k}">${R[k].t}</option>`).join('');
+document.getElementById('tools').innerHTML=ORDER.map(k=>`<li><b>${R[k].t}</b>: משתמשים כש${R[k].use}.</li>`).join('');
+
+const Q=[
+{title:'שאלה 1: תיכון שווה לחצי הצלע ⇒ זווית ישרה',
+claim:'<b>טענה:</b> משולש שבו התיכון לצלע שווה למחצית הצלע הזו הוא ישר־זווית.<br><b>נתון:</b> <span class="m">CD</span> תיכון לצלע <span class="m">AB</span>, ו־<span class="m">CD = AB ÷ 2</span>.<br><b>צריך להוכיח:</b> <span class="m">∠ACB = 90°</span>.',
+plan:'שימו לב: <span class="m">AD = DB = DC</span>. אלה שלושה קטעים שווים שיוצאים מ־D! לכן <span class="m">CD</span> מחלק את המשולש הגדול ל<b>שני משולשים שווי־שוקיים</b>: <span class="m">ADC</span> (כתום) ו־<span class="m">CDB</span> (כחול). בכל אחד מהם זוויות הבסיס שוות.<br>התוכנית: מסמנים <span class="m">∠A = α</span>, מבטאים כל זווית בעזרת α, ומראים ש־<span class="m">∠ACB</span> יוצאת 90° <b>בלי קשר לערך של α</b>.',
+vb:'0 0 540 228',
+P:{A:[50,30],B:[498,104],C:[90,200],D:[274,67]},
+lab:{A:[-20,-2],B:[8,6],C:[-10,24],D:[-4,-12]},
+lines:['AB','BC','CA','CD'],
+steps:[
+{q:'נתון ש־CD תיכון לצלע AB. מה זה אומר?',hl:['seg:AD:#e74c3c','seg:DB:#e74c3c'],
+rows:[{p:['AD = ',{seg:['DB'],bad:{CD:'נכון שגם DC יהיה שווה, אבל זה מגיע מנתון אחר (בשלב הבא). מה נובע <b>מהגדרת התיכון</b> בלבד?',AB:'AB היא כל הצלע. AD הוא רק חלק ממנה.'}}],r:['median','given']}],
+hint:'תיכון מגיע ל<b>אמצע</b> הצלע. D מחלק את AB לשני חלקים: AD ו־...?',
+why:'תיכון הוא קטע שיוצא מקודקוד ומגיע <b>בדיוק לאמצע</b> הצלע שמולו. לכן D מחלק את AB לשני חלקים שווים: <span class="m">AD = DB</span>, וכל אחד מהם שווה ל־<span class="m">AB ÷ 2</span>.'},
+{q:'נתון: CD = AB ÷ 2. איזה קטע עוד שווה ל־DC?',hl:['seg:AD:#e74c3c','seg:DB:#e74c3c','seg:DC:#e74c3c'],
+rows:[{p:['DC = ',{seg:['AD','DB'],bad:{AB:'DC שווה ל<b>חצי</b> AB, לא לכל AB.'}}],r:['given','alg']}],
+hint:'מה עוד שווה לחצי AB? (תסתכלו על שלב 1)',
+why:'ב־1 מצאנו: <span class="m">AD = DB = AB ÷ 2</span>. נתון: <span class="m">DC = AB ÷ 2</span>. דברים ששווים לאותו דבר שווים זה לזה, ולכן <span class="m">AD = DB = DC</span>.<br>⭐ זה הלב של ההוכחה: שלושה קטעים שווים יוצאים מ־D. בזכותם יש לנו שני משולשים שווי־שוקיים.'},
+{q:'הסתכלו על ΔADC (כתום). מסמנים ∠A = α. איזו זווית שווה ל־∠A, ולמה?',hl:['tri:ADC:#f39c12','seg:AD:#e74c3c','seg:DC:#e74c3c','ang:DAC:#c0392b:α','ang:ACD:#c0392b:?'],
+rows:[{p:['∠A = α  ⇒  ∠',{ang:['ACD'],bad:{ADC:'∠ADC היא זווית הראש (בין שתי השוקיים). היא לא זווית בסיס.',ACB:'∠ACB היא כל הזווית בקודקוד C. במשולש ADC נמצא רק החלק <span class="m">∠ACD</span>.'}},' = ',{ex:'x',d:'α'}],r:['base'],
+fb:{isoDef:'זה אומר רק שהמשולש שווה־שוקיים. אבל אנחנו מסיקים משהו על <b>זוויות</b>. איזה משפט מדבר על הזוויות?',given:'לא נתון ש־∠ACD = α. זה <b>נובע</b> מכך ש־AD = DC.'}}],
+hint:'ב־ΔADC הצלעות השוות הן <span class="m">AD = DC</span> (שלב 2). זוויות הבסיס הן הזוויות <b>שמול</b> הצלעות השוות: מול DC נמצאת ∠A. איזו זווית נמצאת מול AD?',
+why:'<span class="m">AD = DC</span>, ולכן ΔADC שווה־שוקיים. במשולש שווה־שוקיים הזוויות <b>שמול השוקיים</b> שוות: מול DC נמצאת ∠A, ומול AD נמצאת ∠ACD. לכן <span class="m">∠ACD = ∠A = α</span>.'},
+{q:'∠CDB נמצאת מחוץ ל־ΔADC. כמה היא שווה, בעזרת α?',hl:['tri:ADC:#f39c12','ang:DAC:#c0392b:α','ang:ACD:#c0392b:α','ang:CDB:#8e44ad:?'],
+rows:[{p:['∠CDB = ',{ex:'2*x',d:'2α',bad:[['x','α היא זווית אחת בלבד. כמה זוויות α "רחוקות" מ־∠CDB?'],['180-2*x','זו ∠ADC (הזווית שבתוך ΔADC). ∠CDB היא הצמודה לה, מהצד השני.']]}],r:['ext'],
+fb:{adj:'אפשר גם בדרך הזו, אבל היא דורשת שני שלבים (קודם ∠ADC ואז הצמודה). יש משפט אחד שעושה את זה בצעד אחד. איזה?',sum:'סכום הזוויות ב־ΔADC נותן את ∠ADC, ולא את ∠CDB. ∠CDB נמצאת <b>מחוץ</b> למשולש.'}}],
+hint:'∠CDB היא <b>זווית חיצונית</b> ל־ΔADC. היא שווה לסכום שתי הזוויות הפנימיות שלא צמודות לה: ∠A ו־∠ACD.',
+why:'∠CDB צמודה ל־∠ADC, ולכן היא זווית חיצונית ל־ΔADC. זווית חיצונית = סכום שתי הזוויות הפנימיות הרחוקות: <span class="m">∠A + ∠ACD = α + α = 2α</span>.<br>בדיקה בדרך אחרת: <span class="m">∠ADC = 180° − 2α</span>, וצמודה לה: <span class="m">180° − (180° − 2α) = 2α</span> ✓'},
+{q:'עכשיו ΔCDB (כחול). גם הוא שווה־שוקיים, כי DC = DB. איזו זווית שווה ל־∠B?',hl:['tri:DCB:#3498db','seg:DC:#e74c3c','seg:DB:#e74c3c','ang:DBC:#2471a3','ang:DCB:#2471a3:?'],
+rows:[{p:['∠B = ∠',{ang:['DCB'],bad:{ACB:'∠ACB היא כל הזווית בקודקוד C. במשולש CDB נמצא רק החלק <span class="m">∠DCB</span>.',CDB:'∠CDB היא זווית הראש (בין השוקיים). היא לא זווית בסיס.',ACD:'∠ACD שייכת למשולש השני (הכתום).'}}],r:['base'],
+fb:{isoDef:'זה אומר רק שהמשולש שווה־שוקיים. כדי להסיק על <b>זוויות</b> צריך משפט אחר.'}}],
+hint:'השוקיים הן <span class="m">DC</span> ו־<span class="m">DB</span>. מול DC נמצאת ∠B. מה נמצא מול DB?',
+why:'<span class="m">DC = DB</span> (שלב 2), ולכן ΔCDB שווה־שוקיים. מול DC נמצאת ∠B, מול DB נמצאת ∠DCB, ולכן הן שוות. עדיין לא יודעים כמה הן, אבל יודעים שהן <b>שוות</b>. זה יעזור בשלב 7.'},
+{q:'כמה ∠B + ∠DCB ביחד? (בעזרת α)',hl:['tri:DCB:#3498db','ang:CDB:#8e44ad:2α','ang:DBC:#2471a3','ang:DCB:#2471a3'],
+rows:[{p:['∠B + ∠DCB = ',{ex:'180-2*x',d:'180° − 2α',bad:[['180','שכחתם להוריד את הזווית השלישית במשולש, ∠CDB = 2α.'],['2*x','2α היא ∠CDB עצמה. מה נשאר לשתי הזוויות האחרות?'],['180-x','∠CDB היא 2α, לא α (שלב 4).']]}],r:['sum'],
+fb:{ext:'זווית חיצונית שימשה בשלב 4. כאן אנחנו בתוך ΔCDB ומשתמשים בכל שלוש הזוויות שלו.'}}],
+hint:'במשולש CDB: <span class="m">∠B + ∠DCB + ∠CDB = 180°</span>, ו־<span class="m">∠CDB = 2α</span>.',
+why:'סכום הזוויות ב־ΔCDB הוא 180°. אחת מהן כבר ידועה: <span class="m">∠CDB = 2α</span>. לשתי האחרות נשאר <span class="m">180° − 2α</span>.'},
+{q:'שתי הזוויות שוות (שלב 5). כמה כל אחת?',hl:['tri:DCB:#3498db','ang:DBC:#2471a3:?','ang:DCB:#2471a3:?'],
+rows:[{p:['∠DCB = ',{ex:'90-x',d:'90° − α',bad:[['180-2*x','זה הסכום של <b>שתיהן</b>. כל אחת היא חצי.'],['90-2*x','שימו לב: גם 2α מתחלק ב־2. (180 − 2α) ÷ 2 = ?']]}],r:['alg'],
+fb:{base:'השוויון בין הזוויות כבר הוכח בשלב 5. כאן הפעולה עצמה היא חלוקה ב־2, כלומר חישוב.',sum:'הסכום כבר נוצל בשלב 6. כאן רק מחלקים ב־2, כלומר מחשבים.'}}],
+hint:'שתי זוויות שוות, וביחד הן <span class="m">180° − 2α</span>. מחלקים ב־2.',
+why:'אם שתי זוויות שוות וביחד הן <span class="m">180° − 2α</span>, כל אחת היא <span class="m">(180° − 2α) ÷ 2 = 90° − α</span>.'},
+{q:'הסיום: כמה ∠ACB?',hl:['ang:ACD:#c0392b:α','ang:DCB:#2471a3:90−α'],
+rows:[{p:['∠ACB = ∠ACD + ∠DCB = ',{ex:'90',d:'90°',no:'הציבו: <span class="m">∠ACD = α</span> (שלב 3) ו־<span class="m">∠DCB = 90° − α</span> (שלב 7), וחברו.'}],r:['alg']}],
+hint:'CD מחלק את ∠ACB לשני חלקים: <span class="m">∠ACD = α</span> ו־<span class="m">∠DCB = 90° − α</span>. חברו אותם.',
+why:'<span class="m">∠ACB = α + (90° − α) = 90°</span>. ה־α <b>מתבטל</b>, ולכן זה נכון לכל משולש כזה, לא משנה איך הוא נראה! ∠ACB = 90°, כלומר המשולש ישר־זווית. מ.ש.ל. ✔'}
+]},
+{title:'שאלה 2: מרובע עם אלכסונים',
+claim:'אלכסוני המרובע <span class="m">ABCD</span> נחתכים בנקודה <span class="m">E</span>. <b>נתון:</b> <span class="m">BC = AD</span>, <span class="m">BD = AC</span>.<br><b>א.</b> הוכיחו: <span class="m">∠ADC = ∠BCD</span>.<br><b>ב.</b> 1) הוכיחו: <span class="m">ΔADE ≅ ΔBCE</span>. 2) הוכיחו: <span class="m">ΔAEB</span> שווה־שוקיים.',
+plan:'<b>א:</b> כדי להוכיח ששתי זוויות שוות, מוצאים שני משולשים חופפים שכל זווית נמצאת באחד מהם: <span class="m">ΔADC ≅ ΔBCD</span> (צ.צ.צ).<br><b>ב1:</b> מאותה חפיפה "סוחטים" עוד זווית, מוסיפים זוויות קודקודיות, ומקבלים חפיפה ז.צ.ז.<br><b>ב2:</b> מהחפיפה של ב1: <span class="m">AE = BE</span>.<br>💡 טריק: חפיפה היא "מכונה" שמייצרת צלעות וזוויות שוות. מוכיחים חפיפה אחת ומשתמשים בה כמה פעמים.',
+vb:'0 0 380 212',
+P:{A:[60,30],B:[320,30],C:[270,180],D:[110,180],E:[190,122.9]},
+lab:{A:[-20,-2],B:[8,-2],C:[6,20],D:[-20,20],E:[-6,28]},
+lines:['AB','BC','CD','DA','AC','BD'],
+steps:[
+{part:'סעיף א',q:'כדי להוכיח ש־∠ADC = ∠BCD, אילו שני משולשים כדאי להשוות?',hl:['tri:ADC:#f39c12','tri:BCD:#3498db','ang:ADC:#c0392b','ang:BCD:#c0392b'],
+rows:[{he:true,p:['נשווה את: ',{ch:['ΔADC ו־ΔBCD','ΔADE ו־ΔBCE','ΔABD ו־ΔBAC'],a:0,bad:{1:'על המשולשים האלה עדיין לא יודעים כמעט כלום (אין נתונים על AE, DE...). אותם נוכיח רק בסעיף ב.',2:'הם באמת חופפים (צ.צ.צ עם AB משותפת), אבל ∠ADC ו־∠BCD <b>לא נמצאות בהם</b>!'}}]}],
+hint:'צריך משולש שמכיל את <span class="m">∠ADC</span> ומשולש שמכיל את <span class="m">∠BCD</span>, ושבהם נמצאות הצלעות הנתונות <span class="m">AD, BC, AC, BD</span>.',
+why:'∠ADC נמצאת ב־ΔADC ו־∠BCD נמצאת ב־ΔBCD. בנוסף, כל הצלעות הנתונות נמצאות בהם: AD ו־AC ב־ΔADC, ו־BC ו־BD ב־ΔBCD. זה סימן טוב שהם המשולשים הנכונים.'},
+{q:'אילו צלעות שוות בשני המשולשים? (3 זוגות, וכל אחד עם נימוק)',hl:['seg:AD:#e74c3c','seg:BC:#e74c3c','seg:AC:#27ae60','seg:BD:#27ae60','seg:DC:#8e44ad'],
+rows:[{p:['AD = ',{seg:['BC']}],r:['given']},
+{p:['AC = ',{seg:['BD']}],r:['given']},
+{p:['DC = CD'],r:['common'],fb:{given:'לא כתוב בשאלה ש־DC = CD. זה פשוט <b>אותו קטע</b>, שנמצא בשני המשולשים.'}}],
+hint:'שני זוגות כתובים בנתון. הזוג השלישי הוא צלע שנמצאת <b>בשני המשולשים</b> בבת אחת.',
+why:'ב־ΔADC יש את הצלעות AD, DC, AC. ב־ΔBCD יש את BC, CD, BD. <span class="m">AD = BC</span> ו־<span class="m">AC = BD</span> נתונים, ו־DC היא <b>אותה צלע</b> בשני המשולשים.'},
+{q:'שלוש צלעות שוות. כתבו את החפיפה בסדר הנכון ובחרו משפט:',hl:['tri:ADC:#f39c12','tri:BCD:#3498db'],
+rows:[{p:['ΔADC ≅ ',{ch:['ΔBCD','ΔCBD','ΔBDC'],a:0,bad:{1:'סדר האותיות חשוב! אותיות באותו מקום צריכות להתאים. מכיוון ש־AD = BC, האות A מתאימה ל־B ולא ל־C.',2:'בדקו את המקום השני: ב־ΔADC יש שם D. מכיוון ש־AD = BC, D מתאים ל־C.'}}],r:['sss'],
+fb:{sas:'צ.ז.צ דורש זווית שווה, ועדיין אין לנו אף זווית. יש לנו <b>שלוש צלעות</b>.',asa:'ז.צ.ז דורש שתי זוויות, ויש לנו רק צלעות.',corr:'זה משמש <b>אחרי</b> שיש חפיפה. כאן אנחנו עדיין מוכיחים אותה.'}}],
+hint:'יש 3 זוגות צלעות, אז המשפט הוא...? לסדר האותיות: <span class="m">AD = BC</span> ולכן A↔B ו־D↔C.',
+why:'שלושה זוגות של צלעות שוות, ולכן <b>צ.צ.צ</b>. ההתאמה: AD = BC נותן A↔B ו־D↔C, ולכן C↔D. ב־ΔADC הסדר הוא A, D, C, ולכן במשולש השני הסדר הוא B, C, D. כלומר <span class="m">ΔADC ≅ ΔBCD</span>. סדר נכון של האותיות עוזר אחר כך לדעת מה מתאים למה.'},
+{q:'מה מקבלים מהחפיפה? (זה מה שרצינו להוכיח בסעיף א!)',hl:['ang:ADC:#c0392b','ang:BCD:#c0392b'],
+rows:[{p:['∠ADC = ∠',{ang:['BCD'],bad:{ADC:'זו אותה זווית 😉',BDC:'∠BDC היא בקודקוד D. צריך את הזווית שמתאימה לה במשולש השני, כלומר בקודקוד C.'}}],r:['corr'],
+fb:{given:'זה לא נתון. זה בדיוק מה שצריך להוכיח!',sss:'צ.צ.צ הוכיח שהמשולשים חופפים. כדי להסיק מזה זווית צריך את המשפט על רכיבים מתאימים.'}}],
+hint:'ב־<span class="m">ΔADC ≅ ΔBCD</span> האות D נמצאת במקום השני. איזו אות נמצאת במקום השני במשולש השני?',
+why:'לפי ההתאמה D↔C, הזווית בקודקוד D של ΔADC מתאימה לזווית בקודקוד C של ΔBCD. אפשר לבדוק גם כך: ∠ADC נמצאת מול AC, ∠BCD נמצאת מול BD, ו־AC = BD. סעיף א הוכח ✔'},
+{part:'סעיף ב1',q:'רוצים ΔADE ≅ ΔBCE. כבר יש AD = BC. נמצא זוויות. לפי החפיפה מסעיף א, מה שווה ל־∠DAE?',hl:['tri:ADC:#f39c12','tri:BCD:#3498db','ang:DAE:#e67e22','ang:CBE:#e67e22:?'],
+rows:[{p:['∠DAE = ∠',{ang:['CBE','CBD'],bad:{ABE:'∠ABE לא נמצאת במשולש BCD.',BCE:'∠BCE היא בקודקוד C, אבל A מתאים ל־B.'}}],r:['corr'],
+fb:{vert:'∠DAE ו־∠CBE לא קודקודיות, כי הן נמצאות בקודקודים שונים (A ו־B).',given:'זה לא כתוב בשאלה. זה נובע מהחפיפה של סעיף א.'}}],
+hint:'∠DAE היא בדיוק ∠DAC (E נמצאת על AC). לפי ההתאמה A↔B, D↔C, C↔D, הזווית ∠DAC מתאימה ל־...?',
+why:'E נמצאת על AC, ולכן <span class="m">∠DAE = ∠DAC</span>. מ־<span class="m">ΔADC ≅ ΔBCD</span> (A↔B) מקבלים <span class="m">∠DAC = ∠CBD</span>. E נמצאת גם על BD, ולכן <span class="m">∠CBD = ∠CBE</span>. כך משתמשים <b>שוב</b> בחפיפה הקודמת כדי לקבל זווית חדשה.'},
+{q:'עוד זוג זוויות שוות, ליד E:',hl:['ang:AED:#8e44ad','ang:BEC:#8e44ad:?'],
+rows:[{p:['∠AED = ∠',{ang:['BEC'],bad:{AEB:'∠AEB <b>צמודה</b> ל־∠AED ולא קודקודית לה. קודקודית היא הזווית שנמצאת <b>ממש מולה</b>.',DEC:'גם ∠DEC צמודה ל־∠AED. חפשו את הזווית שנמצאת מולה.'}}],r:['vert'],
+fb:{par:'אין לנו ישרים מקבילים נתונים.',corr:'∠AED לא נמצאת במשולשים של סעיף א. כאן יש משפט פשוט יותר: שני ישרים נחתכים ב־E.'}}],
+hint:'האלכסונים AC ו־BD נחתכים ב־E. איזו זווית נמצאת <b>מול</b> ∠AED?',
+why:'כששני ישרים נחתכים, הזוויות שנמצאות זו מול זו (קודקודיות) שוות. ∠AED (בין EA ל־ED) נמצאת מול ∠BEC (בין EB ל־EC).'},
+{q:'ועכשיו הזוג השלישי:',hl:['tri:ADE:#f39c12','tri:BCE:#3498db','ang:ADE:#27ae60','ang:BCE:#27ae60:?','ang:DAE:#e67e22','ang:CBE:#e67e22','ang:AED:#8e44ad','ang:BEC:#8e44ad'],
+rows:[{p:['∠ADE = ∠',{ang:['BCE','BCA']}],r:['sum'],
+fb:{vert:'∠ADE ו־∠BCE לא קודקודיות, כי הן נמצאות בקודקודים שונים.',corr:'עדיין לא הוכחנו ש־ΔADE ≅ ΔBCE, וזה בדיוק מה שאנחנו בונים עכשיו! יש דרך פשוטה יותר: כבר יש שני זוגות זוויות שוות...'}}],
+hint:'בשני המשולשים כבר יש שני זוגות זוויות שוות (שלבים 5 ו־6). מה קורה לזוג השלישי, אם בכל משולש הסכום הוא 180°?',
+why:'ב־ΔADE: <span class="m">∠ADE = 180° − ∠DAE − ∠AED</span>. ב־ΔBCE: <span class="m">∠BCE = 180° − ∠CBE − ∠BEC</span>. מורידים מ־180° דברים שווים, ולכן התוצאות שוות. <b>כלל:</b> אם שתי זוויות שוות, גם השלישית שווה.'},
+{q:'עכשיו החפיפה. השלימו ובחרו משפט:',hl:['tri:ADE:#f39c12','tri:BCE:#3498db','seg:AD:#e74c3c','seg:BC:#e74c3c','ang:DAE:#e67e22','ang:CBE:#e67e22','ang:ADE:#27ae60','ang:BCE:#27ae60'],
+rows:[{p:['AD = BC'],r:['given']},
+{p:['ΔADE ≅ ',{ch:['ΔBCE','ΔCBE','ΔBEC'],a:0,bad:{1:'A↔B ו־D↔C, ולכן במקום הראשון B ובשני C.',2:'E מתאים ל־E, ולכן E צריך להיות במקום השלישי, כמו ב־ΔADE.'}}],r:['asa'],
+fb:{sss:'צ.צ.צ צריך 3 זוגות צלעות, ויש לנו רק אחד (AD = BC).',sas:'צ.ז.צ צריך שתי צלעות. יש לנו צלע אחת ושתי זוויות.',corr:'זה משמש אחרי שיש חפיפה. כאן אנחנו מוכיחים אותה.'}}],
+hint:'יש לנו: <span class="m">∠DAE = ∠CBE</span>, <span class="m">AD = BC</span>, <span class="m">∠ADE = ∠BCE</span>. הצלע AD נמצאת <b>בין</b> שתי הזוויות (בקודקודים A ו־D).',
+why:'ב־ΔADE: ∠DAE בקודקוד A, ∠ADE בקודקוד D, והצלע AD מחברת ביניהן, כלומר היא <b>בין</b> שתי הזוויות. אותו דבר ב־ΔBCE: ∠CBE, הצלע BC, ∠BCE. זווית־צלע־זווית, ולכן <b>ז.צ.ז</b>: <span class="m">ΔADE ≅ ΔBCE</span> ✔'},
+{part:'סעיף ב2',q:'מה מקבלים מהחפיפה על הצלעות של ΔAEB?',hl:['tri:AEB:#f39c12','seg:AE:#e74c3c','seg:BE:#e74c3c:'],
+rows:[{p:['AE = ',{seg:['BE'],bad:{CE:'CE אכן נמצאת ב־ΔBCE, אבל לפי ההתאמה A↔B ו־E↔E, הצלע AE מתאימה ל־BE.',DE:'DE נמצאת באותו משולש כמו AE. צריך צלע מהמשולש השני.',AB:'AB לא נמצאת באף אחד משני המשולשים החופפים.'}}],r:['corr'],
+fb:{asa:'ז.צ.ז הוכיח את החפיפה. עכשיו מסיקים ממנה צלע. איזה משפט עושה את זה?',given:'זה לא נתון. זה נובע מהחפיפה.'}}],
+hint:'ב־<span class="m">ΔADE ≅ ΔBCE</span>: A↔B, D↔C, E↔E. הצלע AE מתאימה לצלע...?',
+why:'לפי ההתאמה A↔B ו־E↔E, הצלע AE מתאימה ל־BE. במשולשים חופפים צלעות מתאימות שוות, ולכן <span class="m">AE = BE</span>.'},
+{q:'ומה זה אומר על ΔAEB?',hl:['tri:AEB:#f39c12','seg:AE:#e74c3c','seg:BE:#e74c3c'],
+rows:[{he:true,p:['ΔAEB הוא משולש ',{ch:['שווה־שוקיים','שווה־צלעות','ישר־זווית'],a:0,bad:{1:'הוכחנו ששתי צלעות שוות, לא שלוש.',2:'לא הוכחנו שאף זווית היא 90°.'}}],r:['isoDef'],
+fb:{base:'זה המשפט בכיוון ההפוך (מצלעות שוות לזוויות שוות). כאן רק קובעים שהמשולש שווה־שוקיים, וזו בדיוק ההגדרה.'}}],
+hint:'מה ההגדרה של משולש שיש בו שתי צלעות שוות?',
+why:'ב־ΔAEB הצלעות <span class="m">AE = BE</span>, ומשולש עם שתי צלעות שוות הוא שווה־שוקיים לפי ההגדרה. מ.ש.ל. ✔'}
+]}
+];
+
+const HEB={'ש':'A','נ':'B','ב':'C','ג':'D','ק':'E'};
+const letters=v=>[...v.toUpperCase()].map(c=>HEB[c]||c).filter(c=>/[A-E]/.test(c)).join('');
+const srt=s=>[...s].sort().join('');
+const rev=s=>[...s].reverse().join('');
+function ev(s,x){
+ s=String(s).replace(/אלפא|alpha/gi,'x').replace(/[αaש]/g,'x').replace(/°|מעלות|\s/g,'')
+  .replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/[÷:]/g,'/');
+ s=s.replace(/(\d|\))(?=x|\()/g,'$1*').replace(/x(?=\d|x|\()/g,'x*');
+ if(!/^[0-9x+\-*/().]+$/.test(s))return NaN;
+ try{return Function('x','return ('+s+')')(x)}catch(e){return NaN}
+}
+const eq=(a,b)=>[7,23].every(x=>{const p=ev(a,x),q=ev(b,x);return isFinite(p)&&isFinite(q)&&Math.abs(p-q)<1e-6});
+
+function test(f,v){
+ if(!String(v).trim())return 'יש שדה ריק.';
+ if(f.seg){const L=letters(v);if(L.length!==2)return 'שם של קטע הוא שתי אותיות, למשל <span class="m">AB</span>.';
+  if(f.seg.some(a=>srt(a)===srt(L)))return true;
+  return (f.bad&&f.bad[srt(L)])||'הקטע לא מתאים. חפשו אותו בחלק המודגש בשרטוט.';}
+ if(f.ang){const L=letters(v);if(L.length!==3)return 'שם של זווית הוא 3 אותיות, והקודקוד באמצע. למשל <span class="m">ABC</span>.';
+  if(f.ang.some(a=>a===L||a===rev(L)))return true;
+  return (f.bad&&(f.bad[L]||f.bad[rev(L)]))||'זו לא הזווית. בדקו את הקודקוד (האות האמצעית) ואת שתי הצלעות שלה.';}
+ if('ex' in f){if(isNaN(ev(v,7)))return 'לא הצלחתי לקרוא את הביטוי. כתבו למשל <span class="m">180-2a</span> או <span class="m">90-α</span>.';
+  if(eq(v,f.ex))return true;
+  if(f.bad)for(const b of f.bad)if(eq(v,b[0]))return b[1];
+  return f.no||'החישוב לא נכון. נסו שוב, או קחו רמז.';}
+ if(f.ch){if(+v===f.a)return true;return (f.bad&&f.bad[v])||'לא נכון.';}
+}
+const ansText=p=>typeof p==='string'?p:p.seg?p.seg[0]:p.ang?p.ang[0]:('ex' in p)?p.d:p.ch[p.a];
+
+let done=0,stars=0,total=0;
+Q.forEach(q=>total+=q.steps.length);
+document.getElementById('tot').textContent=total;
+function progress(){document.getElementById('cnt').textContent=done;document.getElementById('stars').textContent=stars;document.getElementById('bar').style.width=(100*done/total)+'%'}
+
+function unit(a,v){const x=a[0]-v[0],y=a[1]-v[1],l=Math.hypot(x,y);return [x/l,y/l]}
+function drawHL(q,specs){
+ let U='',O='';const P=q.P;
+ specs.forEach(sp=>{const [t,n,c,l]=sp.split(':');
+  if(t==='tri')U+=`<polygon points="${[...n].map(k=>P[k].join(',')).join(' ')}" fill="${c}" fill-opacity=".28"/>`;
+  if(t==='seg'){const a=P[n[0]],b=P[n[1]];O+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="6" stroke-opacity=".7" stroke-linecap="round"/>`}
+  if(t==='ang'){const V=P[n[1]],u1=unit(P[n[0]],V),u2=unit(P[n[2]],V),r=24;
+   const cr=u1[0]*u2[1]-u1[1]*u2[0],sw=cr>0?1:0;
+   const p1=[V[0]+r*u1[0],V[1]+r*u1[1]],p2=[V[0]+r*u2[0],V[1]+r*u2[1]];
+   O+=`<path d="M${V[0]},${V[1]} L${p1[0]},${p1[1]} A${r},${r} 0 0 ${sw} ${p2[0]},${p2[1]} Z" fill="${c}" fill-opacity=".45" stroke="${c}" stroke-width="2"/>`;
+   if(l){const bx=u1[0]+u2[0],by=u1[1]+u2[1],bl=Math.hypot(bx,by)||1,L=r+18;
+    O+=`<text x="${V[0]+L*bx/bl}" y="${V[1]+L*by/bl+5}" fill="${c}" font-size="16" font-weight="bold" text-anchor="middle" style="paint-order:stroke" stroke="#fff" stroke-width="3">${l}</text>`}}
+ });
+ q.under.innerHTML=U;q.over.innerHTML=O;
+}
+function setActive(q,i){q.steps.forEach((s,j)=>s.el.classList.toggle('act',j===i));drawHL(q,q.steps[i].hl)}
+
+function renderTable(q){
+ let h='';
+ q.steps.forEach((s,i)=>{if(!s.st.done)return;
+  s.rows.forEach(row=>{if(!row.r)return;
+   const txt=row.p.map(ansText).join('');
+   h+=`<tr><td>${i+1} ${s.st.how==='star'?'⭐':s.st.how==='rev'?'👀':''}</td><td>${row.he?txt:`<span class="m">${txt}</span>`}</td><td>${R[row.r[0]].t}</td></tr>`;});
+ });
+ q.tbody.innerHTML=h||'<tr><td colspan="3" class="empty">ההוכחה תיבנה כאן, שלב אחרי שלב…</td></tr>';
+}
+
+function solve(s,how){
+ const q=s.Q;s.st.done=true;s.st.how=how;
+ s.el.classList.add(how==='rev'?'rev':'ok');
+ s.el.querySelector('.st').textContent={star:'⭐',hint:'✓',rev:'👀'}[how];
+ const fb=s.el.querySelector('.fb');
+ if(how==='rev'){fb.style.display='none'}else{fb.className='box fb yes';fb.style.display='block';fb.innerHTML='✅ <b>נכון!</b>'+(how==='star'?' ובלי רמז. מעולה! ⭐':'')}
+ s.el.querySelector('.why').style.display='block';
+ s.el.querySelector('.btns').style.display='none';
+ s.el.querySelectorAll('input,select').forEach(e=>e.disabled=true);
+ done++;if(how==='star')stars++;progress();renderTable(q);
+ if(q.steps.every(x=>x.st.done))q.qed.style.display='block';
+ const nx=q.steps.findIndex(x=>!x.st.done);
+ if(nx>=0)setActive(q,nx);
+}
+
+function check(s){
+ if(s.st.done)return;
+ const msgs=[];let ok=true;
+ s.inp.forEach((e,j)=>{const r=test(s.F[j],e.value);e.classList.remove('good','bad');
+  if(r===true)e.classList.add('good');else{ok=false;e.classList.add('bad');msgs.push(r)}});
+ s.rs.forEach(e=>{const row=s.rows[+e.dataset.r],v=e.value;e.classList.remove('good','bad');
+  if(!v){ok=false;e.classList.add('bad');msgs.push('חסר נימוק. בהוכחה כל טענה צריכה "למה".')}
+  else if(row.r.includes(v))e.classList.add('good');
+  else{ok=false;e.classList.add('bad');msgs.push('<b>הנימוק:</b> '+((row.fb&&row.fb[v])||`"${R[v].t}" מתאים כש${R[v].use}. זה לא מה שקורה כאן. שאלו את עצמכם: מאיפה בדיוק אני יודע/ת את זה?`))}});
+ if(ok){solve(s,s.st.hint?'hint':'star');return}
+ const fb=s.el.querySelector('.fb');fb.className='box fb';fb.style.display='block';
+ fb.innerHTML=[...new Set(msgs)].map(m=>'❌ '+m).join('<br>')+'<br><small>ירוק = נכון, אדום = לתקן.</small>';
+}
+
+function reveal(s){
+ s.inp.forEach((e,j)=>{const f=s.F[j];e.value=f.seg?f.seg[0]:f.ang?f.ang[0]:('ex' in f)?f.d:String(f.a);e.classList.remove('bad');e.classList.add('good')});
+ s.rs.forEach(e=>{e.value=s.rows[+e.dataset.r].r[0];e.classList.remove('bad');e.classList.add('good')});
+ solve(s,'rev');
+}
+
+function buildStep(s){
+ let k=0;s.F=[];
+ const rowsHtml=s.rows.map((row,ri)=>{
+  const ph=row.p.map(p=>{
+   if(typeof p==='string')return `<span>${p}</span>`;
+   const id=k++;s.F.push(p);
+   if(p.ch)return `<select data-f="${id}"><option value="">— בחרו —</option>${p.ch.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`;
+   const isEx='ex' in p;
+   return `<input data-f="${id}" class="${isEx?'ex':''}" autocomplete="off" placeholder="${isEx?'ביטוי':'?'}">`+(isEx?`<button class="mini" data-a="${id}" type="button">α</button>`:'');
+  }).join('');
+  return `<div class="row"><div class="stmt${row.he?' he':''}">${ph}</div>${row.r?`<span class="because">כי:</span><select class="rs" data-r="${ri}"><option value="">— בחרו נימוק —</option>${ROPTS}</select>`:''}</div>`;
+ }).join('');
+ const t=document.createElement('template');
+ t.innerHTML=`<div class="step">${s.part?`<div class="part">${s.part}</div>`:''}<div><span class="num">${s.i+1}</span><b>${s.q}</b><span class="st"></span></div>${rowsHtml}<div class="btns"><button class="chk">בדיקה ✔</button><button class="hnt">רמז 💡</button></div><div class="box fb"></div><div class="box hint">💡 <b>רמז:</b> ${s.hint}</div><div class="box why">🧠 <b>למה זה נכון?</b><br>${s.why}</div></div>`;
+ const d=t.content.firstChild;
+ s.el=d;s.inp=[...d.querySelectorAll('[data-f]')];s.rs=[...d.querySelectorAll('.rs')];
+ d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=s.inp[+b.dataset.a];i.value+='α';i.focus()});
+ d.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',()=>e.classList.remove('good','bad'));
+  if(e.tagName==='INPUT')e.addEventListener('keydown',ev=>{if(ev.key==='Enter')check(s)})});
+ d.addEventListener('focusin',()=>setActive(s.Q,s.i));
+ d.addEventListener('click',()=>setActive(s.Q,s.i));
+ d.querySelector('.chk').onclick=()=>check(s);
+ const h=d.querySelector('.hnt');
+ h.onclick=()=>{if(!s.st.hint){s.st.hint=true;d.querySelector('.hint').style.display='block';h.textContent='הצג תשובה 👀';h.classList.add('ans')}else reveal(s)};
+ return d;
+}
+
+Q.forEach((q,qi)=>{
+ const sec=document.getElementById('q'+(qi+1));
+ const P=q.P;
+ const lines=q.lines.map(n=>{const a=P[n[0]],b=P[n[1]];return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#222" stroke-width="2.5"/>`}).join('');
+ const labs=Object.keys(P).map(k=>`<circle cx="${P[k][0]}" cy="${P[k][1]}" r="3.5" fill="#222"/><text x="${P[k][0]+q.lab[k][0]}" y="${P[k][1]+q.lab[k][1]}" font-size="19" font-weight="bold" font-family="Times New Roman">${k}</text>`).join('');
+ sec.innerHTML=`<h2>${q.title}</h2><div class="claim">${q.claim}</div>
+ <details class="plan"><summary>💡 רעיון ההוכחה (כדאי לקרוא לפני שמתחילים)</summary>${q.plan}</details>
+ <div class="fig"><svg viewBox="${q.vb}" direction="ltr"><g class="under"></g>${lines}<g class="over"></g>${labs}</svg></div>
+ <div class="steps"></div>
+ <h3>📝 ההוכחה שלכם (נבנית אוטומטית)</h3>
+ <table><thead><tr><th style="width:50px">#</th><th>טענה</th><th>נימוק</th></tr></thead><tbody></tbody></table>
+ <div class="qed">✔ מ.ש.ל. כל הכבוד! 🎉</div>`;
+ q.under=sec.querySelector('.under');q.over=sec.querySelector('.over');
+ q.tbody=sec.querySelector('tbody');q.qed=sec.querySelector('.qed');
+ const box=sec.querySelector('.steps');
+ q.steps.forEach((s,si)=>{s.Q=q;s.i=si;s.st={done:false,hint:false};box.appendChild(buildStep(s))});
+ renderTable(q);setActive(q,0);
+});
+progress();
+</script>
+</body>
+</html>
