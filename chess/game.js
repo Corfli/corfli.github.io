@@ -119,7 +119,7 @@ export class GameScreen {
       const ps = h('select', 'tool pieces'); ps.setAttribute('aria-label', t('Pieces'));
       for (const [k, name] of Object.entries(PIECE_SETS)) { const o = h('option', null, t(name)); o.value = k; ps.append(o); }
       ps.value = pieceSet();
-      ps.onchange = () => { setPieceSet(ps.value); prefs.set('pieces', ps.value); this.board.refreshPieces?.(); this.renderPlayers(); };
+      ps.onchange = async () => { const k = ps.value; await setPieceSet(k); if (ps.value !== k) return; ps.value = pieceSet(); prefs.set('pieces', k); this.board.refreshPieces?.(); this.renderPlayers(); };
       c.append(ps);
     }
     this.soundBtn = btn(sound.on ? t('Sound on') : t('Sound off'), t('Toggle sound'), () => { sound.toggle(); this.soundBtn.textContent = sound.on ? t('Sound on') : t('Sound off'); });

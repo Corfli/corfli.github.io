@@ -659,6 +659,6 @@ function about() {
 
 await loadLang();
 boardWords.level = t('Level {l}');
-setPieceSet(prefs.get('pieces', 'classic'));
+await setPieceSet(prefs.get('pieces', 'classic'));
 net.start();
 route();

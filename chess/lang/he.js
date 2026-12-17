@@ -85,6 +85,7 @@ export default {
     'Joining…': 'מצטרף…',
     Language: 'שפה',
     'Level {l}': '\u2067קומה {l}\u2069',
+    'Stone army': 'צבא אבן',
     'Latest position': 'העמדה האחרונה',
     'Loading the game…': 'טוען את המשחק…',
     'Looking for an opponent: {game}, {tc}': 'מחפש יריב: {game}, {tc}',

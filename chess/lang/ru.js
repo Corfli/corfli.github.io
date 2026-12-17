@@ -94,6 +94,7 @@ export default {
     'Joining…': 'Присоединяюсь…',
     Language: 'Язык',
     'Level {l}': 'Уровень {l}',
+    'Stone army': 'Каменная армия',
     'Latest position': 'Последняя позиция',
     'Loading the game…': 'Загружаю партию…',
     'Looking for an opponent: {game}, {tc}': 'Ищу соперника: {game}, {tc}',

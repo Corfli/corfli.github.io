@@ -93,6 +93,7 @@ export default {
     'Joining…': 'جارٍ الانضمام…',
     Language: 'اللغة',
     'Level {l}': '\u2067طابق {l}\u2069',
+    'Stone army': 'جيش من حجر',
     'Latest position': 'آخر وضع',
     'Loading the game…': 'جارٍ تحميل اللعبة…',
     'Looking for an opponent: {game}, {tc}': 'البحث عن خصم: {game}، {tc}',

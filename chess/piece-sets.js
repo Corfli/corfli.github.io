@@ -111,15 +111,25 @@ function pixel(col) {
   return out;
 }
 
-const DRAW = { wizards, robots, pixel };
+// ---------- stone: an army of statues. These are pictures, so they are only fetched when somebody picks the set.
+
+let stoneArt = null;
+export const loadSet = async k => { if (k === 'stone' && !stoneArt) stoneArt = (await import('./stone-art.js')).default; };
+function stone(col) {
+  const out = {};
+  for (const [k, pics] of Object.entries(stoneArt)) out[k] = `<image href="${pics[col]}" x="-3" y="-4" width="106" height="106"/>`;
+  return out;
+}
+
+const DRAW = { wizards, robots, pixel, stone };
 const memo = new Map();
-export const SET_NAMES = { classic: 'Classic', wizards: 'Wizards', robots: 'Robots', pixel: 'Pixel' };
+export const SET_NAMES = { classic: 'Classic', wizards: 'Wizards', robots: 'Robots', pixel: 'Pixel', stone: 'Stone army' };
 export const SET_PIECES = ['K', 'Q', 'R', 'B', 'N', 'P'];
 
 // The markup for one piece in a set, or null if the set leaves that piece to the classic art.
 export function setPiece(set, art, col) {
   const draw = DRAW[set];
-  if (!draw || !SET_PIECES.includes(art)) return null;
+  if (!draw || (set === 'stone' && !stoneArt) || !SET_PIECES.includes(art)) return null;
   const k = set + col;
   if (!memo.has(k)) memo.set(k, draw(col));
   return memo.get(k)[art] || null;

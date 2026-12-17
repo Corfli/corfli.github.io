@@ -1,7 +1,7 @@
 // Every piece and board is drawn here as SVG text, so thumbnails, 2D boards and 3D textures share one source.
 import { GLYPHS } from './glyphs.js';
 import { NEUTRAL } from './engine/core.js';
-import { setPiece, SET_NAMES, SET_PIECES } from './piece-sets.js';
+import { setPiece, loadSet, SET_NAMES, SET_PIECES } from './piece-sets.js';
 
 // Words drawn on a board. app.js swaps in the reader's language; this file also runs in Node, so it cannot ask i18n.js.
 export const boardWords = { level: 'Level {l}' };
@@ -10,7 +10,10 @@ export const boardWords = { level: 'Level {l}' };
 let SET = 'classic';
 export const PIECE_SETS = SET_NAMES;
 export const pieceSet = () => SET;
-export function setPieceSet(k) { SET = SET_NAMES[k] ? k : 'classic'; }
+export async function setPieceSet(k) {
+  k = SET_NAMES[k] ? k : 'classic';
+  try { await loadSet(k); SET = k; } catch { SET = 'classic'; } // the pictures did not arrive
+}
 export const usesPieceSets = V => V.types.some(tp => tp && SET_PIECES.includes(tp.art));
 
 export const THEMES = {
